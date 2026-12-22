@@ -122,7 +122,6 @@ article img {aspect-ratio: 4 / 5; object-fit: contain; background: #30170e;}
 #motion{position:absolute;right:15px;bottom:13px;padding:0;width:40px;height:40px;border:1px solid #ffdc944d;color:#ffe5af;background:#250f0855}
 .hero h1 span span,.hero h1 em span{display:inline-block;animation:floatText 3.8s ease-in-out infinite;animation-delay:calc(-.27s * var(--i))}
 .suspended{animation:lift 4.4s ease-in-out infinite;animation-delay:calc(-.37s * var(--i))}
-.arabic{animation:floatText 4.4s ease-in-out infinite}
 @keyframes lift{0%,100%{transform:translateY(-11px)}50%{transform:translateY(11px)}}
 @keyframes floatText{0%,100%{transform:translateY(-.035em)}50%{transform:translateY(.035em)}}
 .hero.paused *{animation-play-state:paused!important}
@@ -135,5 +134,3 @@ article img {aspect-ratio: 4 / 5; object-fit: contain; background: #30170e;}
 .hero .hero-copy{max-width:100%;line-height:1.75;text-wrap:balance;margin-block:18px 26px}
 
 .signature{font:italic clamp(19px,1.7vw,28px)/1.5 Georgia,serif;letter-spacing:.07em;color:#ffdda0;margin-top:6px}
-.signature span{display:inline-block;animation:signatureWave 3.6s ease-in-out infinite;animation-delay:calc(-.24s * var(--i))}
-@keyframes signatureWave{0%,100%{transform:translateY(-.12em)}50%{transform:translateY(.12em)}}
