@@ -1,3 +1,4 @@
+@font-face{font-family:'Aref Ruqaa';src:url('fonts/ArefRuqaa-Regular.ttf') format('truetype');font-display:swap}
 *{box-sizing:border-box}
 :root{--brown:#30170e;--gold:#efc580;--paper:#fffaf1}
 body{margin:0;background:var(--paper);color:var(--brown);font:16px/1.55 Arial,sans-serif}
@@ -115,7 +116,7 @@ article img {aspect-ratio: 4 / 5; object-fit: contain; background: #30170e;}
 .hero h1{font-size:clamp(50px,6.5vw,110px);line-height:1.08;letter-spacing:-.035em}
 .pendant{width:100%;align-self:start;text-align:center;padding-bottom:55px}
 .pendant svg{display:block;width:100%;overflow:hidden}
-.arabic{display:flex;align-items:center;justify-content:center;gap:.55em;font:clamp(34px,4vw,68px)/1.45 Georgia,'Traditional Arabic',serif;color:#ffdda0}
+.arabic{display:flex;align-items:center;justify-content:center;gap:.55em;font:clamp(46px,5.2vw,86px)/1.45 'Aref Ruqaa','Traditional Arabic',serif;color:#ffdda0}
 .arabic::before,.arabic::after{content:'';height:1px;width:18%;background:linear-gradient(90deg,transparent,#d4a458)}
 .arabic::after{transform:rotate(180deg)}
 #motion{position:absolute;right:15px;bottom:13px;padding:0;width:40px;height:40px;border:1px solid #ffdc944d;color:#ffe5af;background:#250f0855}
@@ -132,3 +133,7 @@ article img {aspect-ratio: 4 / 5; object-fit: contain; background: #30170e;}
 .hero h1{font-size:clamp(44px,12vw,65px)}
 }
 .hero .hero-copy{max-width:100%;line-height:1.75;text-wrap:balance;margin-block:18px 26px}
+
+.signature{font:italic clamp(19px,1.7vw,28px)/1.5 Georgia,serif;letter-spacing:.07em;color:#ffdda0;margin-top:6px}
+.signature span{display:inline-block;animation:signatureWave 3.6s ease-in-out infinite;animation-delay:calc(-.24s * var(--i))}
+@keyframes signatureWave{0%,100%{transform:translateY(-.12em)}50%{transform:translateY(.12em)}}
