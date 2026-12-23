@@ -161,23 +161,22 @@ header{margin:12px auto 0;width:min(94%,1320px);top:10px;border:1px solid #e7e7e
  #products{padding-top:32px}
 }
 
-/* Unbranded image presentation: crop the printed header out of the original photography. */
+
+/* Retouched original photos are shown at their original standard scale. */
 :root{--gold:#8b651b}
 article h3{font-weight:700}
 article .line strong,#total,#sum{color:var(--gold);font-weight:700}
 article .cake-preview{aspect-ratio:1;overflow:hidden;display:block}
-article .cake-preview img,.detail-photo img,.cart-thumb img{transform:scale(1.16);transform-origin:center bottom;object-fit:cover;object-position:center bottom}
+article .cake-preview img{width:100%;height:100%;aspect-ratio:1;object-fit:cover;object-position:center bottom;transform:none}
 @media(prefers-reduced-motion:no-preference){
- article .cake-preview:is(:hover,:focus-visible,:active) img{transform:scale(1.19)}
- #details[open] #picture[src$="chocolate-cheesecake.webp"]{animation:none}
+ article .cake-preview:is(:hover,:focus-visible,:active) img{transform:none}
 }
-.detail-photo{width:100%;aspect-ratio:1;overflow:hidden;align-self:center;background:#fff}
-.detail-photo #picture{width:100%;height:100%;max-height:none;aspect-ratio:1;object-fit:cover;object-position:center bottom}
+.detail-photo{width:100%;overflow:hidden;align-self:center;background:#fff}
+.detail-photo #picture{width:100%;height:auto;max-height:72dvh;aspect-ratio:auto;object-fit:contain;object-position:center;transform:none}
 .cart-thumb{float:left;display:block;overflow:hidden;width:54px;aspect-ratio:1;border-radius:8px;margin-right:14px}
-#items .cart-thumb img{float:none;margin:0;width:100%;height:100%}
-.hero-photo{background-image:none;overflow:hidden}
-.hero-photo::before{content:"";position:absolute;inset:0;background:url('images/chocolate-cheesecake.webp') center bottom/cover no-repeat;transform:scale(1.29);transform-origin:center bottom}
+#items .cart-thumb img{float:none;margin:0;width:100%;height:100%;object-fit:cover;object-position:center bottom}
+.hero-photo{background-image:url('images/clean-chocolate-cheesecake.webp')}
 @media(max-width:760px){
- .detail-photo{width:min(100%,36dvh);justify-self:center}
+ .detail-photo #picture{max-height:36dvh}
  article h3{font-weight:700}
 }
