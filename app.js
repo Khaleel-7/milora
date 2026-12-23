@@ -30,11 +30,10 @@ el('nav').onclick=()=>toggleMenu(false);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')toggleMenu(false)});
 products.forEach((product,i)=>{
   const card = document.createElement('article');
-  card.innerHTML = '<img><h3></h3><p></p><div class="line"><strong></strong><button>View Details</button></div>';
+  card.innerHTML = '<img><h3></h3><div class="line"><strong></strong><button>View Details</button></div>';
   card.querySelector('img').src = path(product);
   card.querySelector('img').alt = product.name;
   card.querySelector('h3').textContent = product.name;
-  card.querySelector('p').textContent = product.text;
   card.querySelector('strong').textContent = money(product.price);
   card.querySelector('button').onclick = ()=>showDetails(i);
   const heart=document.createElement('button');
@@ -54,10 +53,10 @@ products.forEach((product,i)=>{
   };
   updateHeart();
   card.append(heart);
-  if(product.image==="chocolate-cheesecake"){
+  {
     const frame=document.createElement("button");
     frame.className="cake-preview";
-    frame.setAttribute("aria-label","View Chocolate Cheesecake details");
+    frame.setAttribute("aria-label","View "+product.name+" details");
     frame.onclick=()=>showDetails(i);
     const photo=card.querySelector("img");
     photo.replaceWith(frame);
@@ -112,7 +111,10 @@ function renderCart(){
     const thumb=document.createElement('img');
     thumb.src=path(products[i]);
     thumb.alt='';
-    row.prepend(thumb);
+    const thumbFrame=document.createElement("span");
+    thumbFrame.className="cart-thumb";
+    thumbFrame.append(thumb);
+    row.prepend(thumbFrame);
     const controls=document.createElement('div');
     controls.className='line';
     function control(label,value){
