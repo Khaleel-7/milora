@@ -1,5 +1,12 @@
 const el = id => document.getElementById(id);
-const money = n => n.toFixed(2)+' JD';
+const dictionaries={"en":{"home":"Home","desserts":"Our desserts","about":"About","tagline":"The New Obsession","browse":"Browse our desserts","search":"Search desserts…","favorites":"♡ Favorites","noMatches":"No matching desserts.","showAll":"Show all","previewNote":"Preview only · Sample prices in Jordanian dinars (JD). Ordering is not yet available.","story":"We begin with passion, create with purpose, and believe that even the smallest beginnings can lead to something extraordinary.","backTop":"Back to top ↑","close":"Close","selectSize":"Select size","small":"Small","medium":"Medium","large":"Large","mediumPrice":"Medium (+5 JD)","largePrice":"Large (+10 JD)","quantity":"Quantity","decrease":"Decrease quantity","increase":"Increase quantity","total":"Total","add":"Add to cart","cart":"Cart","cartTitle":"Your cart","closeCart":"Close cart","cartNote":"Sample prices · No orders are sent.","review":"Review order →","keepShopping":"Continue shopping","orderPreview":"Order preview","closePreview":"Close preview","previewOnly":"Preview only","reviewTitle":"Review your order","pickup":"Preferred pickup date","specialRequests":"Special requests (optional)","requestPlaceholder":"Add a message or a decoration request","draftNote":"Save a draft on your device. This does not place an order or reserve a date.","download":"Save draft (.txt)","edit":"Edit cart","view":"View Details","favorite":"Favorite","empty":"Your cart is empty.","remove":"Remove","menu":"Menu","menuClose":"Close menu","pause":"Pause animation","play":"Play animation","dark":"Switch to dark mode","light":"Switch to light mode","language":"Switch to Arabic","currency":"JD","draftHeader":"Draft only · Sample prices","notSelected":"Not selected","requests":"Requests","draftDisclaimer":"No order or reservation has been made."},"ar":{"home":"الرئيسية","desserts":"حلوياتنا","about":"عن","tagline":"الهوس الجديد","browse":"تصفّح حلوياتنا","search":"ابحث عن الحلويات…","favorites":"♡ المفضلة","noMatches":"لا توجد حلويات مطابقة.","showAll":"عرض الكل","previewNote":"معاينة فقط · الأسعار تجريبية بالدينار الأردني. الطلب غير متاح حالياً.","story":"نبدأ بشغف، ونبدع بهدف، ونؤمن بأن أصغر البدايات قد تقود إلى شيء استثنائي.","backTop":"العودة للأعلى ↑","close":"إغلاق","selectSize":"اختر الحجم","small":"صغير","medium":"وسط","large":"كبير","mediumPrice":"وسط (+5 د.أ)","largePrice":"كبير (+10 د.أ)","quantity":"الكمية","decrease":"تقليل الكمية","increase":"زيادة الكمية","total":"المجموع","add":"أضف إلى السلة","cart":"السلة","cartTitle":"سلة التسوق","closeCart":"إغلاق السلة","cartNote":"أسعار تجريبية · لا يتم إرسال الطلبات.","review":"مراجعة الطلب ←","keepShopping":"متابعة التسوق","orderPreview":"معاينة الطلب","closePreview":"إغلاق المعاينة","previewOnly":"معاينة فقط","reviewTitle":"راجع طلبك","pickup":"تاريخ الاستلام المفضل","specialRequests":"طلبات خاصة (اختياري)","requestPlaceholder":"أضف رسالة أو طلب تزيين","draftNote":"احفظ مسودة على جهازك. لا يتم تقديم طلب أو حجز موعد.","download":"حفظ المسودة (.txt)","edit":"تعديل السلة","view":"عرض التفاصيل","favorite":"إضافة إلى المفضلة","empty":"سلتك فارغة.","remove":"حذف","menu":"القائمة","menuClose":"إغلاق القائمة","pause":"إيقاف الحركة","play":"تشغيل الحركة","dark":"التبديل إلى الوضع الداكن","light":"التبديل إلى الوضع الفاتح","language":"التبديل إلى الإنجليزية","currency":"د.أ","draftHeader":"مسودة فقط · أسعار تجريبية","notSelected":"غير محدد","requests":"الطلبات الخاصة","draftDisclaimer":"لم يتم تقديم طلب أو حجز موعد."}};
+const arabicProducts=[["كيكة الشوكولاتة","كيكة بطبقة من كريمة الشوكولاتة وحبيبات ملونة وزينة احتفالية صغيرة."],["فلان البسكويت بالكراميل","فلان بسكويت بقوام ناعم، تعلوه طبقة لامعة من الكراميل."],["كيكة الليمون وبذور الخشخاش","كيكة الليمون وبذور الخشخاش مغطاة بالكريمة وشرائح الليمون."],["تشيز كيك الشوكولاتة","تشيز كيك شوكولاتة غني بقاعدة من البسكويت الداكن وطبقة شوكولاتة لامعة."],["ليزي كيك","كيكة بسكويت بالشوكولاتة مع طبقة شوكولاتة ناعمة وفتات بسكويت ذهبي."]];
+let language='en', theme='light';
+try{language=localStorage.getItem('eilora-lang')==='ar'?'ar':'en';theme=localStorage.getItem('eilora-theme')==='dark'?'dark':'light'}catch{}
+const tr=key=>dictionaries[language][key]||key;
+const nameFor=(product)=>language==='ar'?(arabicProducts[products.indexOf(product)]?.[0]||product.name):product.name;
+const descriptionFor=(product)=>language==='ar'?(arabicProducts[products.indexOf(product)]?.[1]||product.text):product.text;
+const money = n => n.toFixed(2)+' '+tr('currency');
 const path = product => 'images/clean-'+product.image+'.webp';
 let current, quantity;
 let basket = {};
@@ -11,7 +18,7 @@ function filterCards(){
   const term=el('search').value.trim().toLowerCase();
   let matches=0;
   products.forEach((p,i)=>{
-    const visible=(!savedOnly||favorites.has(p.image)) && (p.name+' '+p.text).toLowerCase().includes(term);
+    const visible=(!savedOnly||favorites.has(p.image)) && (p.name+' '+p.text+' '+(arabicProducts[i]||[]).join(' ')).toLowerCase().includes(term);
     el('grid').children[i].hidden=!visible;
     if(visible) matches++;
   });
@@ -24,6 +31,7 @@ el('reset').onclick=()=>{savedOnly=false;el('search').value='';filterCards()};
 function toggleMenu(open){
   el('menu').setAttribute('aria-expanded',String(open));
   el('menu').textContent=open?'×':'☰';
+  el('menu').setAttribute('aria-label',tr(open?'menuClose':'menu'));
 }
 el('menu').onclick=()=>toggleMenu(el('menu').getAttribute('aria-expanded')!=='true');
 el('nav').onclick=()=>toggleMenu(false);
@@ -32,13 +40,14 @@ products.forEach((product,i)=>{
   const card = document.createElement('article');
   card.innerHTML = '<img><h3></h3><div class="line"><strong></strong><button>View Details</button></div>';
   card.querySelector('img').src = path(product);
-  card.querySelector('img').alt = product.name;
-  card.querySelector('h3').textContent = product.name;
+  card.querySelector('img').alt = nameFor(product);
+  card.querySelector('h3').textContent = nameFor(product);
   card.querySelector('strong').textContent = money(product.price);
+  card.querySelector('button').textContent=tr('view');
   card.querySelector('button').onclick = ()=>showDetails(i);
   const heart=document.createElement('button');
   heart.className='heart';
-  heart.setAttribute('aria-label','Favorite '+product.name);
+  heart.setAttribute('aria-label',tr('favorite')+' '+nameFor(product));
   function updateHeart(){
     const liked=favorites.has(product.image);
     heart.textContent=liked?'♥':'♡';
@@ -56,7 +65,7 @@ products.forEach((product,i)=>{
   {
     const frame=document.createElement("button");
     frame.className="cake-preview";
-    frame.setAttribute("aria-label","View "+product.name+" details");
+    frame.setAttribute("aria-label",tr("view")+" · "+nameFor(product));
     frame.onclick=()=>showDetails(i);
     const photo=card.querySelector("img");
     photo.replaceWith(frame);
@@ -68,10 +77,10 @@ function showDetails(i){
   current=i;
   quantity=1;
   const product=products[i];
-  el('name').textContent=product.name;
-  el('description').textContent=product.text;
+  el('name').textContent=nameFor(product);
+  el('description').textContent=descriptionFor(product);
   el('picture').src=path(product);
-  el('picture').alt=product.name;
+  el('picture').alt=nameFor(product);
   el('size').selectedIndex=0;
   updatePrice();
   el('details').showModal();
@@ -106,7 +115,7 @@ function renderCart(){
     count+=n;
     sum+=subtotal;
     const row=document.createElement('section');
-    row.textContent=products[i].name+' · '+sizes[s]+' · '+money(subtotal);
+    row.textContent=nameFor(products[i])+' · '+tr(['small','medium','large'][Number(s)])+' · '+money(subtotal);
     receipt.push(n+' × '+row.textContent);
     const thumb=document.createElement('img');
     thumb.src=path(products[i]);
@@ -120,7 +129,7 @@ function renderCart(){
     function control(label,value){
       const btn=document.createElement('button');
       btn.textContent=label;
-      if(label==='Remove') btn.className='remove';
+      if(label===tr('remove')) btn.className='remove';
       btn.onclick=()=>{
         if(value) basket[key]=value;
         else delete basket[key];
@@ -131,14 +140,14 @@ function renderCart(){
     control('−',n-1);
     controls.append(String(n));
     control('+',n+1);
-    control('Remove',0);
+    control(tr('remove'),0);
     row.append(controls);
     list.append(row);
   }
-  if(!count) list.textContent='Your cart is empty.';
-  el('bag').textContent='Cart ('+count+')';
+  if(!count) list.textContent=tr('empty');
+  el('bag').textContent=tr('cart')+' ('+count+')';
   el('review').hidden=!count;
-  el('sum').textContent='Total: '+money(sum);
+  el('sum').textContent=tr('total')+': '+money(sum);
   try {localStorage.setItem('milora-v2',JSON.stringify(basket))} catch {}
 }
 el('bag').onclick=()=>el('cart').showModal();
@@ -155,9 +164,9 @@ el('review').onclick=()=>{
 el('edit').onclick=()=>{el('draft').close();el('bag').click()};
 el('download').onclick=()=>{
   if(!el('pickup').reportValidity()) return;
-  const text=['EILORA by rula | Draft only · Sample prices',el('summary').textContent,
-    'Preferred pickup: '+(el('pickup').value||'Not selected'),
-    'Requests: '+el('notes').value,'No order or reservation has been made.'].join('\n\n');
+  const text=['EILORA by rula | '+tr('draftHeader'),el('summary').textContent,
+    tr('pickup')+': '+(el('pickup').value||tr('notSelected')),
+    tr('requests')+': '+el('notes').value,tr('draftDisclaimer')].join('\n\n');
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));
   a.download='EILORA-draft.txt';
@@ -168,9 +177,51 @@ el('download').onclick=()=>{
 const motionButton = el('motion');
 function setPaused(paused) {
   document.querySelector('.hero').classList.toggle('paused',paused);
-  motionButton.title=paused?'Play animation':'Pause animation';
+  motionButton.title=tr(paused?'play':'pause');
   motionButton.setAttribute('aria-label',motionButton.title);
   motionButton.textContent=paused?'▶':'Ⅱ';
 }
 setPaused(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 motionButton.onclick=()=>setPaused(!document.querySelector('.hero').classList.contains('paused'));
+
+function applyLanguage(){
+  document.documentElement.lang=language;
+  document.documentElement.dir=language==='ar'?'rtl':'ltr';
+  document.title=language==='ar'?'EILORA by rula | كيك وحلويات':'EILORA by rula | Cakes & Desserts';
+  document.querySelectorAll('[data-i18n]').forEach(node=>node.textContent=tr(node.dataset.i18n));
+  document.querySelectorAll('[data-placeholder]').forEach(node=>node.placeholder=tr(node.dataset.placeholder));
+  document.querySelectorAll('[data-aria]').forEach(node=>node.setAttribute('aria-label',tr(node.dataset.aria)));
+  const langButton=el('language');
+  langButton.textContent=language==='ar'?'EG':'AR';
+  langButton.setAttribute('aria-label',tr('language')); langButton.title=tr('language');
+  products.forEach((product,i)=>{
+    const card=el('grid').children[i], name=nameFor(product);
+    card.querySelector('h3').textContent=name;
+    card.querySelector('img').alt=name;
+    card.querySelector('.cake-preview').setAttribute('aria-label',tr('view')+' · '+name);
+    card.querySelector('.line strong').textContent=money(product.price);
+    card.querySelector('.line button').textContent=tr('view');
+    card.querySelector('.heart').setAttribute('aria-label',tr('favorite')+' '+name);
+  });
+  toggleMenu(false);
+  setPaused(document.querySelector('.hero').classList.contains('paused'));
+  renderCart();filterCards();
+  if(current!==undefined && el('details').open){
+    el('name').textContent=nameFor(products[current]); el('description').textContent=descriptionFor(products[current]); el('picture').alt=nameFor(products[current]); updatePrice();
+  }
+  if(el('draft').open)el('summary').textContent=receipt.join('\n')+'\n'+el('sum').textContent;
+  applyTheme();
+  try{localStorage.setItem('eilora-lang',language)}catch{}
+}
+function applyTheme(){
+  document.documentElement.dataset.theme=theme;
+  const button=el('theme'),dark=theme==='dark';
+  button.querySelector('span').textContent=dark?'☀':'☾';
+  button.title=tr(dark?'light':'dark');
+  button.setAttribute('aria-label',button.title);
+  button.setAttribute('aria-pressed',String(dark));
+  try{localStorage.setItem('eilora-theme',theme)}catch{}
+}
+el('language').onclick=()=>{language=language==='ar'?'en':'ar';applyLanguage()};
+el('theme').onclick=()=>{theme=theme==='dark'?'light':'dark';applyTheme()};
+applyLanguage();
