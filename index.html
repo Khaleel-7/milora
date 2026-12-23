@@ -7,6 +7,12 @@
 <link rel="stylesheet" href="style.css">
 <script defer src="products.js"></script>
 <script defer src="app.js"></script>
+<style>
+.hero .pendant{align-self:start;padding:0 0 28px}
+.suspended{transform-origin:center top;transform-box:view-box}
+@media(prefers-reduced-motion:no-preference){.suspended{animation:kiara-sway 4s ease-in-out infinite;animation-delay:calc(-.37s * var(--i))}@keyframes kiara-sway{0%,100%{transform:rotate(-.65deg)}50%{transform:rotate(.65deg)}}}
+@media(max-width:760px){.hero .pendant{align-self:center;padding:0}.pendant svg{max-height:230px}}
+</style>
 </head>
 <body id="home">
 <header>
@@ -20,9 +26,18 @@
 <h1 aria-label="The New Obsession"><span aria-hidden="true"><span style="--i:0">T</span><span style="--i:1">h</span><span style="--i:2">e</span> <span style="--i:0">N</span><span style="--i:1">e</span><span style="--i:2">w</span></span><br><em aria-hidden="true"><span style="--i:0">O</span><span style="--i:1">b</span><span style="--i:2">s</span><span style="--i:3">e</span><span style="--i:4">s</span><span style="--i:5">s</span><span style="--i:6">i</span><span style="--i:7">o</span><span style="--i:8">n</span></em></h1>
 <p class="hero-copy">Rula’s touch is unmistakable. Her flavors are unforgettable.<br>Every slice bears her signature. Every bite tells her story.</p>
 <a class="action" href="#products">Explore the collection &nbsp; ↓</a></div>
-<div class="pendant">
-<img class="kiara-logo" src="images/kiara-logo.jpeg" width="1536" height="1024" alt="KIARA — THE NEW OBSESSION">
-<div class="arabic" lang="ar" dir="rtl">كيارا</div>
+<div class="pendant" role="img" aria-label="KIARA — The New Obsession — كيارا">
+<svg viewBox="0 0 666 375" aria-hidden="true" style="display:block;width:100%;height:auto">
+<defs><linearGradient id="gold" x2="0" y2="1"><stop stop-color="#ffe9ae"/><stop offset=".52" stop-color="#eab75f"/><stop offset="1" stop-color="#fff1be"/></linearGradient></defs>
+<g font-family="Georgia, 'Times New Roman', serif" font-size="145" text-anchor="middle" fill="url(#gold)">
+<g class="suspended" style="--i:0"><path d="M90 -24V214" stroke="#e7b567" stroke-width="1.3"/><text x="90" y="304">K</text></g>
+<g class="suspended" style="--i:1"><path d="M210 -24V214" stroke="#e7b567" stroke-width="1.3"/><text x="210" y="304">I</text></g>
+<g class="suspended" style="--i:2"><path d="M320 -24V214" stroke="#e7b567" stroke-width="1.3"/><text x="320" y="304">A</text></g>
+<g class="suspended" style="--i:3"><path d="M450 -24V214" stroke="#e7b567" stroke-width="1.3"/><text x="450" y="304">R</text></g>
+<g class="suspended" style="--i:4"><path d="M580 -24V214" stroke="#e7b567" stroke-width="1.3"/><text x="580" y="304">A</text></g>
+</g></svg>
+<div class="signature" aria-hidden="true" style="font-style:normal;letter-spacing:.22em;font-size:clamp(12px,1.8vw,22px)">THE NEW OBSESSION</div>
+<div class="arabic" lang="ar" dir="rtl" aria-hidden="true">كيارا</div>
 </div>
 <button id="motion" aria-label="Pause animation" title="Pause animation">Ⅱ</button>
 </section>
