@@ -92,8 +92,10 @@ input,textarea{width:100%;min-width:0;border:1px solid #dbc49e;background:white;
 .hero p{margin:12px auto 18px}
 #items img{float:none;display:block;margin-bottom:8px}
 }
-/* Display each full MILORA poster. */
-article img {aspect-ratio: 4 / 5; object-fit: contain; background: #30170e;}
+/* Frame the desserts below the original poster lettering. */
+article img,#picture,#items img{aspect-ratio:1.12;height:auto;object-fit:cover;object-position:center bottom}
+#picture{display:block;justify-self:center;max-width:40dvh}
+@media(min-width:761px){#picture{max-width:100%}}
 .cake-preview{position:relative;width:100%;overflow:hidden;padding:0;border-radius:12px;display:block}
 .heart{z-index:1}
 @media(prefers-reduced-motion:no-preference){
@@ -105,11 +107,8 @@ article img {aspect-ratio: 4 / 5; object-fit: contain; background: #30170e;}
 @keyframes glint{to{transform:translateX(110%)}}
 @keyframes reveal{from{opacity:.55;transform:scale(.965)}}
 }
-.brand span{position:relative}
-.brand span::after{content:"";position:absolute;bottom:0;left:.19em;width:.49em;height:.065em;background:currentColor;transform:rotate(-18deg)}
+.brand{font-size:clamp(30px,3vw,42px);letter-spacing:.11em;line-height:1}
 .brand small{margin-top:4px}
-.brand img{display:block;width:150px}@media(max-width:760px){.brand img{width:114px}}
-
 /* Hanging signature */
 .hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 78% 0%,#63351b,transparent 57%),linear-gradient(125deg,#210d07,#421e10);padding-block:0 0;gap:3vw}
 .intro{min-width:0;padding:clamp(60px,7vw,120px) 0}

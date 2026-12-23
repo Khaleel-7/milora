@@ -1,4 +1,4 @@
-# MILORA by Rula
+# Kiara by Rula
 
 A responsive dessert storefront with five desserts, favorites, a shopping cart and a downloadable order preview.
 

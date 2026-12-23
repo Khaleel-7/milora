@@ -153,12 +153,12 @@ el('review').onclick=()=>{
 el('edit').onclick=()=>{el('draft').close();el('bag').click()};
 el('download').onclick=()=>{
   if(!el('pickup').reportValidity()) return;
-  const text=['MILORA by rula | Draft only · Sample prices',el('summary').textContent,
+  const text=['Kiara by rula | Draft only · Sample prices',el('summary').textContent,
     'Preferred pickup: '+(el('pickup').value||'Not selected'),
     'Requests: '+el('notes').value,'No order or reservation has been made.'].join('\n\n');
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));
-  a.download='MILORA-draft.txt';
+  a.download='Kiara-draft.txt';
   a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),5000);
 };
