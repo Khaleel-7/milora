@@ -30,11 +30,10 @@ el('nav').onclick=()=>toggleMenu(false);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')toggleMenu(false)});
 products.forEach((product,i)=>{
   const card = document.createElement('article');
-  card.innerHTML = '<img><h3></h3><p></p><div class="line"><strong></strong><button>View Details</button></div>';
+  card.innerHTML = '<img><h3></h3><div class="line"><strong></strong><button>View Details</button></div>';
   card.querySelector('img').src = path(product);
   card.querySelector('img').alt = product.name;
   card.querySelector('h3').textContent = product.name;
-  card.querySelector('p').textContent = product.text;
   card.querySelector('strong').textContent = money(product.price);
   card.querySelector('button').onclick = ()=>showDetails(i);
   const heart=document.createElement('button');
