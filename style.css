@@ -107,7 +107,8 @@ article img,#picture,#items img{aspect-ratio:1.12;height:auto;object-fit:cover;o
 @keyframes glint{to{transform:translateX(110%)}}
 @keyframes reveal{from{opacity:.55;transform:scale(.965)}}
 }
-.brand{font-size:clamp(30px,3vw,42px);letter-spacing:.11em;line-height:1}
+.brand{font-size:clamp(21px,5.7vw,30px);letter-spacing:.11em;line-height:1}
+@media(min-width:1000px){.brand{font-size:clamp(30px,3vw,42px)}}
 .brand small{margin-top:4px}
 /* Hanging signature */
 .hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 78% 0%,#63351b,transparent 57%),linear-gradient(125deg,#210d07,#421e10);padding-block:0 0;gap:3vw}
