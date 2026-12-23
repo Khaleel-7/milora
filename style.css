@@ -180,3 +180,8 @@ article .cake-preview img{width:100%;height:100%;aspect-ratio:1;object-fit:cover
  .detail-photo #picture{max-height:36dvh}
  article h3{font-weight:700}
 }
+
+/* Quiet, editorial brand story. */
+#about h2{font-family:Georgia,'Times New Roman',serif;letter-spacing:.015em;font-size:clamp(32px,4vw,52px)}
+#about .brand-story{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:400;font-size:clamp(18px,2vw,25px);line-height:1.65;letter-spacing:.015em;max-width:790px;margin:22px auto 12px;text-wrap:pretty;color:#171717}
+@media(max-width:760px){#about .brand-story{max-width:35ch;line-height:1.7}}
