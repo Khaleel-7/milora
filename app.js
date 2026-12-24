@@ -31,6 +31,24 @@ Object.assign(dictionaries.en,{customerPhone:'Mobile number',phonePlaceholder:'0
 Object.assign(dictionaries.ar,{customerPhone:'رقم الموبايل',phonePlaceholder:'07X XXX XXXX',invalidPhone:'أدخل رقم موبايل صحيحًا (8–15 رقمًا).',sendWhatsapp:'يفتح واتساب برسالة تتضمن طلبك واسمك ورقم موبايلك وموقعك وتاريخ الاستلام وملاحظاتك. راجع الرسالة واضغط إرسال داخل واتساب.'});
 Object.assign(dictionaries.en,{howToOrder:'How to Order',orderGuideNote:'Arabic video · 32 seconds',openOrderVideo:'Open video'});
 Object.assign(dictionaries.ar,{howToOrder:'طريقة الطلب',orderGuideNote:'فيديو توضيحي · ٣٢ ثانية',openOrderVideo:'افتح الفيديو'});
+Object.assign(dictionaries.en,{
+ paymentMethod:'Payment method',paymentVisa:'Visa',paymentCliq:'CliQ',paymentCash:'Cash',
+ choosePayment:'Choose how you prefer to pay.',paymentVisaInfo:'Request a secure card payment link after EILORA confirms your order. Never share card details in WhatsApp or notes.',
+ paymentCliqInfo:'EILORA will share the CliQ transfer details after confirming your order. Do not transfer money yet.',
+ paymentCashInfo:'Pay in cash when you collect your confirmed order.',
+ paymentVisaRequest:'Visa — secure payment link requested',paymentCliqRequest:'CliQ — transfer details requested',paymentCashRequest:'Cash at pickup',
+ missingPayment:'Please select your preferred payment method.',noPaymentYet:'No payment has been collected by this website.',
+ sendWhatsapp:'Opens WhatsApp with your order and preferred payment method. Review the message and tap Send in WhatsApp.'
+});
+Object.assign(dictionaries.ar,{
+ paymentMethod:'طريقة الدفع',paymentVisa:'فيزا',paymentCliq:'كليك',paymentCash:'كاش',
+ choosePayment:'اختر طريقة الدفع التي تفضلها.',paymentVisaInfo:'اطلب رابط دفع آمن بعد تأكيد طلبك من إيلورا. لا ترسل بيانات بطاقتك عبر واتساب أو الملاحظات.',
+ paymentCliqInfo:'ترسل إيلورا تفاصيل التحويل عبر كليك بعد تأكيد طلبك. لا تحوّل المبلغ الآن.',
+ paymentCashInfo:'ادفع نقدًا عند استلام طلبك المؤكد.',
+ paymentVisaRequest:'فيزا — طلب رابط دفع آمن',paymentCliqRequest:'كليك — طلب بيانات التحويل',paymentCashRequest:'كاش عند الاستلام',
+ missingPayment:'يرجى اختيار طريقة الدفع.',noPaymentYet:'لم يتم تحصيل أي دفعة عبر الموقع.',
+ sendWhatsapp:'يفتح واتساب برسالة تتضمن طلبك وطريقة الدفع المختارة. راجع الرسالة واضغط إرسال داخل واتساب.'
+});
 const collectionList=[{"id":"cakes","en":"Signature Cakes","ar":"الكيك المميز","products":["chocolate-cake","biscuit-caramel-flan","lemon-poppy-seed-cake","chocolate-cheesecake","lazy-cake","toffee-cake"]},{"id":"traditional","en":"Traditional Bakes","ar":"المخبوزات التراثية","products":["kaak-rings","filled-kaak"]},{"id":"bites","en":"Sweet Bites","ar":"حلويات صغيرة","products":["banoffee-balls","cupcakes","kitkat-fingers","chocolate-fondant"]}];
 const requestedCollection=new URLSearchParams(location.search).get('collection');
 const activeCollection=collectionList.find(c=>c.id===requestedCollection);
@@ -255,6 +273,19 @@ el('get-location').onclick=()=>{
   },()=>{el('get-location').disabled=false;setLocationStatus('locationError')},{enableHighAccuracy:false,timeout:12000,maximumAge:60000});
 };
 for(const key of ['customer-name','customer-phone','customer-location'])el(key).addEventListener('input',()=>el(key).setCustomValidity(''));
+const paymentKeys={visa:['paymentVisaInfo','paymentVisaRequest'],cliq:['paymentCliqInfo','paymentCliqRequest'],cash:['paymentCashInfo','paymentCashRequest']};
+const selectedPayment=()=>document.querySelector('input[name="payment-method"]:checked')?.value;
+function refreshPayment(){
+  const selected=selectedPayment();
+  el('payment-info').textContent=tr(paymentKeys[selected]?.[0]||'choosePayment');
+  document.querySelectorAll('input[name="payment-method"]').forEach(radio=>radio.setCustomValidity(''));
+}
+document.querySelectorAll('input[name="payment-method"]').forEach(radio=>radio.addEventListener('change',refreshPayment));
+function validPayment(){
+  const first=document.querySelector('input[name="payment-method"]');
+  first.setCustomValidity(paymentKeys[selectedPayment()]?'':tr('missingPayment'));
+  return first.reportValidity();
+}
 function validRequest(){
   if(!receipt.length)return false;
   const name=el('customer-name'),phone=el('customer-phone'),location=el('customer-location');
@@ -264,7 +295,7 @@ function validRequest(){
   name.setCustomValidity(name.value.trim()?'':tr('missingName'));
   phone.setCustomValidity(phoneOK?'':tr('invalidPhone'));
   location.setCustomValidity(location.value.trim()?'':tr('missingLocation'));
-  return name.reportValidity()&&phone.reportValidity()&&location.reportValidity()&&el('pickup').reportValidity();
+  return name.reportValidity()&&phone.reportValidity()&&location.reportValidity()&&el('pickup').reportValidity()&&validPayment();
 }
 function formatOrder(isDraft){
   return [isDraft?'EILORA | '+tr('draftHeader'):tr('inquiryHeader'),el('summary').textContent,
@@ -272,7 +303,8 @@ function formatOrder(isDraft){
     tr('customerPhone')+': '+(el('customer-phone').value.trim()||tr('notSelected')),
     tr('customerLocation')+': '+(el('customer-location').value.trim()||tr('notSelected')),
     tr('pickup')+': '+(el('pickup').value||tr('notSelected')),
-    tr('requests')+': '+(el('notes').value.trim()||tr('notSelected')),isDraft?tr('draftDisclaimer'):tr('inquiryDisclaimer')].join('\n\n');
+    tr('requests')+': '+(el('notes').value.trim()||tr('notSelected')),
+    tr('paymentMethod')+': '+tr(paymentKeys[selectedPayment()]?.[1]||'notSelected'),tr('noPaymentYet'),isDraft?tr('draftDisclaimer'):tr('inquiryDisclaimer')].join('\n\n');
 }
 function refreshSend(){
   const ready=contactReady();
@@ -335,7 +367,7 @@ function applyLanguage(){
   });
   toggleMenu(false);
   setPaused(document.querySelector('.hero').classList.contains('paused'));
-  renderCollections();renderCart();filterCards();refreshSend();
+  renderCollections();renderCart();filterCards();refreshSend();refreshPayment();
   if(current!==undefined && el('details').open){
     el('name').textContent=nameFor(products[current]); el('description').textContent=descriptionFor(products[current]); updateDetailPhoto(); updatePrice();
   }

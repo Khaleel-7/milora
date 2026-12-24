@@ -324,3 +324,14 @@ article{text-align:start}
 .order-guide-fallback{display:inline-block;text-decoration:underline;margin-top:8px}
 [data-theme=dark] .order-guide-media,[data-theme=dark] #order-guide-video{background:#211d19}
 @media(max-width:760px){.hero-actions{gap:8px}.hero-actions .action,.hero-actions button{font-size:13px;padding:10px 14px}.hero-actions .order-guide-trigger{min-height:44px}#nav{flex-wrap:wrap}#nav .order-guide-trigger{font-size:13px;min-height:38px;padding:7px 12px}#order-guide{width:min(430px,94vw);padding:12px 10px 9px}#order-guide-video{height:min(73dvh,710px);max-height:73dvh}}
+
+/* Checkout payment preferences — no card data is handled by the storefront. */
+.payment-methods{border:0;border-top:1px solid var(--line);padding:12px 0 0;margin:15px 0 0;min-width:0}
+.payment-methods legend{font-weight:600;font-size:14px;padding:0 8px 0 0}
+[dir=rtl] .payment-methods legend{padding:0 0 0 8px}
+.payment-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#draft .payment-choice{display:flex;align-items:center;justify-content:center;gap:7px;margin:0;padding:10px 5px;cursor:pointer;border-radius:14px;background:var(--glass);border:var(--glass-border);box-shadow:var(--glass-shadow);min-height:48px}
+#draft .payment-choice:has(input:checked){outline:2px solid #9a763e;outline-offset:1px}
+#draft .payment-choice input{appearance:auto;min-width:16px;width:17px;height:17px;flex:0 0 auto;accent-color:#967641;padding:0;margin:0}
+#payment-info{font-size:12.5px;line-height:1.6;margin:9px 0 0;max-width:none;overflow-wrap:anywhere}
+@media(max-width:350px){#draft .payment-choice{gap:4px;font-size:13px}}
