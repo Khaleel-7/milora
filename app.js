@@ -4,11 +4,11 @@ const arabicProducts=[["كيكة الشوكولاتة","كيكة بطبقة من
 let language='en', theme='light';
 try{language=localStorage.getItem('eilora-lang')==='ar'?'ar':'en';theme=localStorage.getItem('eilora-theme')==='dark'?'dark':'light'}catch{}
 const tr=key=>dictionaries[language][key]||key;
-const nameFor=(product)=>language==='ar'?(arabicProducts[products.indexOf(product)]?.[0]||product.name):product.name;
-const descriptionFor=(product)=>language==='ar'?(arabicProducts[products.indexOf(product)]?.[1]||product.text):product.text;
+const nameFor=(product)=>language==='ar'?(product.nameAr||arabicProducts[products.indexOf(product)]?.[0]||product.name):product.name;
+const descriptionFor=(product)=>language==='ar'?(product.textAr||arabicProducts[products.indexOf(product)]?.[1]||product.text):product.text;
 const money = n => n.toFixed(2)+' '+tr('currency');
 const path = product => 'images/clean-'+product.image+'.webp';
-let current, quantity;
+let current, quantity, photoIndex=0;
 let basket = {};
 try { basket = JSON.parse(localStorage.getItem('milora-v2')) || {}; } catch {}
 const favorites=new Set();
@@ -18,7 +18,7 @@ function filterCards(){
   const term=el('search').value.trim().toLowerCase();
   let matches=0;
   products.forEach((p,i)=>{
-    const visible=(!savedOnly||favorites.has(p.image)) && (p.name+' '+p.text+' '+(arabicProducts[i]||[]).join(' ')).toLowerCase().includes(term);
+    const visible=(!savedOnly||favorites.has(p.image)) && (p.name+' '+p.text+' '+(p.nameAr||'')+' '+(p.textAr||'')+' '+(arabicProducts[i]||[]).join(' ')).toLowerCase().includes(term);
     el('grid').children[i].hidden=!visible;
     if(visible) matches++;
   });
@@ -79,13 +79,25 @@ function showDetails(i){
   const product=products[i];
   el('name').textContent=nameFor(product);
   el('description').textContent=descriptionFor(product);
-  el('picture').src=path(product);
-  el('picture').alt=nameFor(product);
+  photoIndex=0;
+  updateDetailPhoto();
   el('size').selectedIndex=0;
   updatePrice();
   el('details').showModal();
   el('details').scrollTop=0;
 }
+function updateDetailPhoto(){
+  const product=products[current], photos=[product.image,...(product.gallery||[])];
+  el('picture').src='images/clean-'+photos[photoIndex]+'.webp';
+  el('picture').alt=nameFor(product);
+  const multiple=photos.length>1;
+  el('photo-next').hidden=!multiple;
+  el('photo-next').textContent=language==='ar'?'‹':'›';
+  el('photo-next').setAttribute('aria-label',language==='ar'?'الصورة التالية':'Next photo');
+  el('photo-count').hidden=!multiple;
+  el('photo-count').textContent=(photoIndex+1)+' / '+photos.length;
+}
+el('photo-next').onclick=()=>{const product=products[current];photoIndex=(photoIndex+1)%(1+(product.gallery||[]).length);updateDetailPhoto()};
 function updatePrice(){
   el('qty').textContent=quantity;
   el('minus').disabled=quantity===1;
@@ -207,7 +219,7 @@ function applyLanguage(){
   setPaused(document.querySelector('.hero').classList.contains('paused'));
   renderCart();filterCards();
   if(current!==undefined && el('details').open){
-    el('name').textContent=nameFor(products[current]); el('description').textContent=descriptionFor(products[current]); el('picture').alt=nameFor(products[current]); updatePrice();
+    el('name').textContent=nameFor(products[current]); el('description').textContent=descriptionFor(products[current]); updateDetailPhoto(); updatePrice();
   }
   if(el('draft').open)el('summary').textContent=receipt.join('\n')+'\n'+el('sum').textContent;
   applyTheme();

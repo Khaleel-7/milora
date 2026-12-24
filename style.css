@@ -256,3 +256,10 @@ article{text-align:start}
  #menu{width:36px}
  .header-actions #bag{padding-inline:6px;font-size:11px}
 }
+
+/* Alternate product detail photographs, with no extra catalog cards. */
+.detail-photo{position:relative}
+#photo-next{position:absolute;inset-inline-end:12px;top:50%;transform:translateY(-50%);width:44px;height:44px;padding:0;font-size:28px;z-index:2}
+#photo-next:active{transform:translateY(-50%) scale(.97)}
+#photo-count{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);border-radius:99px;background:rgba(255,255,255,.86);color:#111;padding:4px 11px;font-size:12px;pointer-events:none;backdrop-filter:blur(12px)}
+[data-theme=dark] #photo-count{background:rgba(25,25,25,.86);color:var(--ink)}
