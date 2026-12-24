@@ -1,5 +1,11 @@
 const el = id => document.getElementById(id);
 const dictionaries={"en":{"home":"Home","desserts":"Our desserts","about":"About","tagline":"The New Obsession","browse":"Browse our desserts","search":"Search desserts…","favorites":"♡ Favorites","noMatches":"No matching desserts.","showAll":"Show all","previewNote":"Preview only · Sample prices in Jordanian dinars (JD). Ordering is not yet available.","story":"We begin with passion, create with purpose, and believe that even the smallest beginnings can lead to something extraordinary.","backTop":"Back to top ↑","close":"Close","selectSize":"Select size","small":"Small","medium":"Medium","large":"Large","mediumPrice":"Medium (+5 JD)","largePrice":"Large (+10 JD)","quantity":"Quantity","decrease":"Decrease quantity","increase":"Increase quantity","total":"Total","add":"Add to cart","cart":"Cart","cartTitle":"Your cart","closeCart":"Close cart","cartNote":"Sample prices · No orders are sent.","review":"Review order →","keepShopping":"Continue shopping","orderPreview":"Order preview","closePreview":"Close preview","previewOnly":"Preview only","reviewTitle":"Review your order","pickup":"Preferred pickup date","specialRequests":"Special requests (optional)","requestPlaceholder":"Add a message or a decoration request","draftNote":"Save a draft on your device. This does not place an order or reserve a date.","download":"Save draft (.txt)","edit":"Edit cart","view":"View Details","favorite":"Favorite","empty":"Your cart is empty.","remove":"Remove","menu":"Menu","menuClose":"Close menu","pause":"Pause animation","play":"Play animation","dark":"Switch to dark mode","light":"Switch to light mode","language":"Switch to Arabic","currency":"JD","draftHeader":"Draft only · Sample prices","notSelected":"Not selected","requests":"Requests","draftDisclaimer":"No order or reservation has been made."},"ar":{"home":"الرئيسية","desserts":"حلوياتنا","about":"عن","tagline":"الهوس الجديد","browse":"تصفّح حلوياتنا","search":"ابحث عن الحلويات…","favorites":"♡ المفضلة","noMatches":"لا توجد حلويات مطابقة.","showAll":"عرض الكل","previewNote":"معاينة فقط · الأسعار تجريبية بالدينار الأردني. الطلب غير متاح حالياً.","story":"نبدأ بشغف، ونبدع بهدف، ونؤمن بأن أصغر البدايات قد تقود إلى شيء استثنائي.","backTop":"العودة للأعلى ↑","close":"إغلاق","selectSize":"اختر الحجم","small":"صغير","medium":"وسط","large":"كبير","mediumPrice":"وسط (+5 د.أ)","largePrice":"كبير (+10 د.أ)","quantity":"الكمية","decrease":"تقليل الكمية","increase":"زيادة الكمية","total":"المجموع","add":"أضف إلى السلة","cart":"السلة","cartTitle":"سلة التسوق","closeCart":"إغلاق السلة","cartNote":"أسعار تجريبية · لا يتم إرسال الطلبات.","review":"مراجعة الطلب ←","keepShopping":"متابعة التسوق","orderPreview":"معاينة الطلب","closePreview":"إغلاق المعاينة","previewOnly":"معاينة فقط","reviewTitle":"راجع طلبك","pickup":"تاريخ الاستلام المفضل","specialRequests":"طلبات خاصة (اختياري)","requestPlaceholder":"أضف رسالة أو طلب تزيين","draftNote":"احفظ مسودة على جهازك. لا يتم تقديم طلب أو حجز موعد.","download":"حفظ المسودة (.txt)","edit":"تعديل السلة","view":"عرض التفاصيل","favorite":"إضافة إلى المفضلة","empty":"سلتك فارغة.","remove":"حذف","menu":"القائمة","menuClose":"إغلاق القائمة","pause":"إيقاف الحركة","play":"تشغيل الحركة","dark":"التبديل إلى الوضع الداكن","light":"التبديل إلى الوضع الفاتح","language":"التبديل إلى الإنجليزية","currency":"د.أ","draftHeader":"مسودة فقط · أسعار تجريبية","notSelected":"غير محدد","requests":"الطلبات الخاصة","draftDisclaimer":"لم يتم تقديم طلب أو حجز موعد."}};
+Object.assign(dictionaries.en,{collections:'Collections',browse:'Browse collections',allDesserts:'View all desserts',backCollections:'All collections',explore:'Explore',itemsCount:'items'});
+Object.assign(dictionaries.ar,{collections:'المجموعات',browse:'تصفّح المجموعات',allDesserts:'عرض جميع الحلويات',backCollections:'جميع المجموعات',explore:'تصفّح',itemsCount:'منتجات'});
+const collectionList=[{"id":"cakes","en":"Signature Cakes","ar":"الكيك المميز","cover":"toffee-cake","products":["chocolate-cake","biscuit-caramel-flan","lemon-poppy-seed-cake","chocolate-cheesecake","lazy-cake","toffee-cake"]},{"id":"traditional","en":"Traditional Bakes","ar":"المخبوزات التراثية","cover":"kaak-rings","products":["kaak-rings","filled-kaak"]},{"id":"bites","en":"Sweet Bites","ar":"حلويات صغيرة","cover":"banoffee-balls","products":["banoffee-balls","cupcakes","kitkat-fingers","chocolate-fondant"]}];
+const requestedCollection=new URLSearchParams(location.search).get('collection');
+const activeCollection=collectionList.find(c=>c.id===requestedCollection);
+const isCollectionPage=Boolean(activeCollection)||requestedCollection==='all';
 const arabicProducts=[["كيكة الشوكولاتة","كيكة بطبقة من كريمة الشوكولاتة وحبيبات ملونة وزينة احتفالية صغيرة."],["فلان البسكويت بالكراميل","فلان بسكويت بقوام ناعم، تعلوه طبقة لامعة من الكراميل."],["كيكة الليمون وبذور الخشخاش","كيكة الليمون وبذور الخشخاش مغطاة بالكريمة وشرائح الليمون."],["تشيز كيك الشوكولاتة","تشيز كيك شوكولاتة غني بقاعدة من البسكويت الداكن وطبقة شوكولاتة لامعة."],["ليزي كيك","كيكة بسكويت بالشوكولاتة مع طبقة شوكولاتة ناعمة وفتات بسكويت ذهبي."]];
 let language='en', theme='light';
 try{language=localStorage.getItem('eilora-lang')==='ar'?'ar':'en';theme=localStorage.getItem('eilora-theme')==='dark'?'dark':'light'}catch{}
@@ -8,6 +14,30 @@ const nameFor=(product)=>language==='ar'?(product.nameAr||arabicProducts[product
 const descriptionFor=(product)=>language==='ar'?(product.textAr||arabicProducts[products.indexOf(product)]?.[1]||product.text):product.text;
 const money = n => n.toFixed(2)+' '+tr('currency');
 const path = product => 'images/clean-'+product.image+'.webp';
+function renderCollections(){
+  el('collection-home').hidden=isCollectionPage;
+  el('collection-page').hidden=!isCollectionPage;
+  document.querySelector('.hero').hidden=isCollectionPage;
+  el('about').hidden=isCollectionPage;
+  const grid=el('collection-grid'); grid.replaceChildren();
+  collectionList.forEach(c=>{
+    const link=document.createElement('a'); link.className='collection-card';link.href='?collection='+c.id+'#products';
+    const photo=document.createElement('img');photo.src=path({image:c.cover});photo.alt='';photo.loading='lazy';
+    const caption=document.createElement('div');caption.className='collection-caption';
+    const heading=document.createElement('h3');heading.textContent=c[language];
+    const count=document.createElement('span');count.className='collection-count';count.textContent=c.products.length+' '+tr('itemsCount');
+    const arrow=document.createElement('span');arrow.className='collection-arrow';arrow.setAttribute('aria-hidden','true');arrow.textContent=language==='ar'?'←':'→';
+    const title=document.createElement('div');title.append(heading,count);caption.append(title,arrow);link.append(photo,caption);grid.append(link);
+  });
+  el('collection-title').textContent=activeCollection?activeCollection[language]:tr('desserts');
+  const tabs=el('collection-tabs');tabs.replaceChildren();
+  [{id:'all',en:'All desserts',ar:'جميع الحلويات'},...collectionList].forEach(c=>{
+    const link=document.createElement('a');link.className='action';link.href='?collection='+c.id+'#products';link.textContent=c[language];
+    if(c.id===requestedCollection)link.setAttribute('aria-current','page');
+    tabs.append(link);
+  });
+  if(isCollectionPage)document.title=(activeCollection?activeCollection[language]:tr('desserts'))+' | EILORA by rula';
+}
 let current, quantity, photoIndex=0;
 let basket = {};
 try { basket = JSON.parse(localStorage.getItem('milora-v2')) || {}; } catch {}
@@ -18,7 +48,7 @@ function filterCards(){
   const term=el('search').value.trim().toLowerCase();
   let matches=0;
   products.forEach((p,i)=>{
-    const visible=(!savedOnly||favorites.has(p.image)) && (p.name+' '+p.text+' '+(p.nameAr||'')+' '+(p.textAr||'')+' '+(arabicProducts[i]||[]).join(' ')).toLowerCase().includes(term);
+    const visible=(!activeCollection||activeCollection.products.includes(p.image)) && (!savedOnly||favorites.has(p.image)) && (p.name+' '+p.text+' '+(p.nameAr||'')+' '+(p.textAr||'')+' '+(arabicProducts[i]||[]).join(' ')).toLowerCase().includes(term);
     el('grid').children[i].hidden=!visible;
     if(visible) matches++;
   });
@@ -217,7 +247,7 @@ function applyLanguage(){
   });
   toggleMenu(false);
   setPaused(document.querySelector('.hero').classList.contains('paused'));
-  renderCart();filterCards();
+  renderCollections();renderCart();filterCards();
   if(current!==undefined && el('details').open){
     el('name').textContent=nameFor(products[current]); el('description').textContent=descriptionFor(products[current]); updateDetailPhoto(); updatePrice();
   }
