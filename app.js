@@ -2,6 +2,31 @@ const el = id => document.getElementById(id);
 const dictionaries={"en":{"home":"Home","desserts":"Our desserts","about":"About","tagline":"The New Obsession","browse":"Browse our desserts","search":"Search desserts…","favorites":"♡ Favorites","noMatches":"No matching desserts.","showAll":"Show all","previewNote":"Preview only · Sample prices in Jordanian dinars (JD). Ordering is not yet available.","story":"We begin with passion, create with purpose, and believe that even the smallest beginnings can lead to something extraordinary.","backTop":"Back to top ↑","close":"Close","selectSize":"Select size","small":"Small","medium":"Medium","large":"Large","mediumPrice":"Medium (+5 JD)","largePrice":"Large (+10 JD)","quantity":"Quantity","decrease":"Decrease quantity","increase":"Increase quantity","total":"Total","add":"Add to cart","cart":"Cart","cartTitle":"Your cart","closeCart":"Close cart","cartNote":"Sample prices · No orders are sent.","review":"Review order →","keepShopping":"Continue shopping","orderPreview":"Order preview","closePreview":"Close preview","previewOnly":"Preview only","reviewTitle":"Review your order","pickup":"Preferred pickup date","specialRequests":"Special requests (optional)","requestPlaceholder":"Add a message or a decoration request","draftNote":"Save a draft on your device. This does not place an order or reserve a date.","download":"Save draft (.txt)","edit":"Edit cart","view":"View Details","favorite":"Favorite","empty":"Your cart is empty.","remove":"Remove","menu":"Menu","menuClose":"Close menu","pause":"Pause animation","play":"Play animation","dark":"Switch to dark mode","light":"Switch to light mode","language":"Switch to Arabic","currency":"JD","draftHeader":"Draft only · Sample prices","notSelected":"Not selected","requests":"Requests","draftDisclaimer":"No order or reservation has been made."},"ar":{"home":"الرئيسية","desserts":"حلوياتنا","about":"عن","tagline":"الهوس الجديد","browse":"تصفّح حلوياتنا","search":"ابحث عن الحلويات…","favorites":"♡ المفضلة","noMatches":"لا توجد حلويات مطابقة.","showAll":"عرض الكل","previewNote":"معاينة فقط · الأسعار تجريبية بالدينار الأردني. الطلب غير متاح حالياً.","story":"نبدأ بشغف، ونبدع بهدف، ونؤمن بأن أصغر البدايات قد تقود إلى شيء استثنائي.","backTop":"العودة للأعلى ↑","close":"إغلاق","selectSize":"اختر الحجم","small":"صغير","medium":"وسط","large":"كبير","mediumPrice":"وسط (+5 د.أ)","largePrice":"كبير (+10 د.أ)","quantity":"الكمية","decrease":"تقليل الكمية","increase":"زيادة الكمية","total":"المجموع","add":"أضف إلى السلة","cart":"السلة","cartTitle":"سلة التسوق","closeCart":"إغلاق السلة","cartNote":"أسعار تجريبية · لا يتم إرسال الطلبات.","review":"مراجعة الطلب ←","keepShopping":"متابعة التسوق","orderPreview":"معاينة الطلب","closePreview":"إغلاق المعاينة","previewOnly":"معاينة فقط","reviewTitle":"راجع طلبك","pickup":"تاريخ الاستلام المفضل","specialRequests":"طلبات خاصة (اختياري)","requestPlaceholder":"أضف رسالة أو طلب تزيين","draftNote":"احفظ مسودة على جهازك. لا يتم تقديم طلب أو حجز موعد.","download":"حفظ المسودة (.txt)","edit":"تعديل السلة","view":"عرض التفاصيل","favorite":"إضافة إلى المفضلة","empty":"سلتك فارغة.","remove":"حذف","menu":"القائمة","menuClose":"إغلاق القائمة","pause":"إيقاف الحركة","play":"تشغيل الحركة","dark":"التبديل إلى الوضع الداكن","light":"التبديل إلى الوضع الفاتح","language":"التبديل إلى الإنجليزية","currency":"د.أ","draftHeader":"مسودة فقط · أسعار تجريبية","notSelected":"غير محدد","requests":"الطلبات الخاصة","draftDisclaimer":"لم يتم تقديم طلب أو حجز موعد."}};
 Object.assign(dictionaries.en,{collections:'Collections',browse:'Browse collections',allDesserts:'View all desserts',backCollections:'All collections',explore:'Explore',itemsCount:'items'});
 Object.assign(dictionaries.ar,{collections:'المجموعات',browse:'تصفّح المجموعات',allDesserts:'عرض جميع الحلويات',backCollections:'جميع المجموعات',explore:'تصفّح',itemsCount:'منتجات'});
+// Set recipient to the approved business WhatsApp number (international digits, no +) or email.
+const orderContact={channel:'whatsapp',recipient:'962795489736'};
+const contactReady=()=>orderContact.channel==='whatsapp'?/^\d{8,15}$/.test(orderContact.recipient):orderContact.channel==='email'&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(orderContact.recipient);
+Object.assign(dictionaries.en,{
+  customerName:'Full name',namePlaceholder:'Your full name',customerLocation:'Your location',locationPlaceholder:'Area, street or Google Maps link',
+  useLocation:'Use my current location',locating:'Finding your location…',locationSuccess:'Location link added. You can edit it before sending.',
+  locationError:'Location unavailable. Type an address or paste a Maps link instead.',sendOrder:'Send this to us',
+  sendPending:'Order contact is not configured yet. You can save a draft.',sendWhatsapp:'Opens WhatsApp with your order, name, date, location and notes. Review the message and tap Send in WhatsApp.',
+  sendEmail:'Opens your email app with your order, name, date, location and notes. Review the message and send it.',
+  sentComposer:'Your message is prepared. Send it in the opened app. Your order is subject to confirmation.',
+  inquiryHeader:'Order request · EILORA',inquiryDisclaimer:'Please confirm availability, final total and pickup date.',contactReview:'Review and send a request. Availability and prices are confirmed by EILORA.',
+  contactPreview:'Sample prices in JD. Orders are confirmed by EILORA.',contactCart:'Sample prices · Your request is subject to confirmation.',
+  orderRequest:'Order request',missingLocation:'Please enter your location or a Maps link.',missingName:'Please enter your full name.'
+});
+Object.assign(dictionaries.ar,{
+  customerName:'الاسم الكامل',namePlaceholder:'اسمك الكامل',customerLocation:'موقعك',locationPlaceholder:'المنطقة والشارع أو رابط خرائط Google',
+  useLocation:'استخدم موقعي الحالي',locating:'جارٍ تحديد موقعك…',locationSuccess:'تمت إضافة رابط موقعك. يمكنك تعديله قبل الإرسال.',
+  locationError:'تعذّر تحديد الموقع. اكتب العنوان أو الصق رابط الخرائط.',sendOrder:'أرسل الطلب إلينا',
+  sendPending:'لم يتم تحديد وسيلة استلام الطلبات بعد. يمكنك حفظ المسودة.',sendWhatsapp:'يفتح واتساب برسالة تتضمن طلبك واسمك وتاريخ الاستلام وموقعك وملاحظاتك. راجع الرسالة واضغط إرسال داخل واتساب.',
+  sendEmail:'يفتح تطبيق البريد برسالة تتضمن طلبك واسمك وتاريخ الاستلام وموقعك وملاحظاتك. راجع الرسالة وأرسلها.',
+  sentComposer:'تم تجهيز الرسالة. أرسلها من التطبيق المفتوح. الطلب بانتظار التأكيد.',
+  inquiryHeader:'طلب جديد · إيلورا',inquiryDisclaimer:'يرجى تأكيد التوفر والسعر النهائي وتاريخ الاستلام.',contactReview:'راجع الطلب وأرسله. يتم تأكيد التوفر والأسعار من إيلورا.',
+  contactPreview:'أسعار تجريبية بالدينار الأردني. يتم تأكيد الطلبات من إيلورا.',contactCart:'أسعار تجريبية · الطلب بانتظار التأكيد.',
+  orderRequest:'طلب جديد',missingLocation:'أدخل موقعك أو رابط الخرائط.',missingName:'أدخل اسمك الكامل.'
+});
 const collectionList=[{"id":"cakes","en":"Signature Cakes","ar":"الكيك المميز","products":["chocolate-cake","biscuit-caramel-flan","lemon-poppy-seed-cake","chocolate-cheesecake","lazy-cake","toffee-cake"]},{"id":"traditional","en":"Traditional Bakes","ar":"المخبوزات التراثية","products":["kaak-rings","filled-kaak"]},{"id":"bites","en":"Sweet Bites","ar":"حلويات صغيرة","products":["banoffee-balls","cupcakes","kitkat-fingers","chocolate-fondant"]}];
 const requestedCollection=new URLSearchParams(location.search).get('collection');
 const activeCollection=collectionList.find(c=>c.id===requestedCollection);
@@ -205,14 +230,64 @@ el('review').onclick=()=>{
   el('pickup').min=new Date(now-now.getTimezoneOffset()*60000).toISOString().slice(0,10);
   el('summary').textContent=receipt.join('\n')+'\n'+el('sum').textContent;
   el('cart').close();
+  el('send-feedback').hidden=true;
+  refreshSend();
   el('draft').showModal();
 };
 el('edit').onclick=()=>{el('draft').close();el('bag').click()};
-el('download').onclick=()=>{
-  if(!el('pickup').reportValidity()) return;
-  const text=['EILORA | '+tr('draftHeader'),el('summary').textContent,
+let locationStatus='';
+function setLocationStatus(key){
+  locationStatus=key;
+  el('location-feedback').hidden=!key;
+  el('location-feedback').textContent=key?tr(key):'';
+}
+el('get-location').onclick=()=>{
+  if(!navigator.geolocation){setLocationStatus('locationError');return}
+  setLocationStatus('locating');el('get-location').disabled=true;
+  navigator.geolocation.getCurrentPosition(({coords})=>{
+    el('customer-location').value='https://www.google.com/maps?q='+coords.latitude.toFixed(6)+','+coords.longitude.toFixed(6);
+    el('customer-location').setCustomValidity('');
+    el('get-location').disabled=false;setLocationStatus('locationSuccess');
+  },()=>{el('get-location').disabled=false;setLocationStatus('locationError')},{enableHighAccuracy:false,timeout:12000,maximumAge:60000});
+};
+for(const key of ['customer-name','customer-location'])el(key).addEventListener('input',()=>el(key).setCustomValidity(''));
+function validRequest(){
+  if(!receipt.length)return false;
+  const name=el('customer-name'),location=el('customer-location');
+  name.setCustomValidity(name.value.trim()?'':tr('missingName'));
+  location.setCustomValidity(location.value.trim()?'':tr('missingLocation'));
+  return name.reportValidity()&&el('pickup').reportValidity()&&location.reportValidity();
+}
+function formatOrder(isDraft){
+  return [isDraft?'EILORA | '+tr('draftHeader'):tr('inquiryHeader'),el('summary').textContent,
+    tr('customerName')+': '+(el('customer-name').value.trim()||tr('notSelected')),
     tr('pickup')+': '+(el('pickup').value||tr('notSelected')),
-    tr('requests')+': '+el('notes').value,tr('draftDisclaimer')].join('\n\n');
+    tr('customerLocation')+': '+(el('customer-location').value.trim()||tr('notSelected')),
+    tr('requests')+': '+(el('notes').value.trim()||tr('notSelected')),isDraft?tr('draftDisclaimer'):tr('inquiryDisclaimer')].join('\n\n');
+}
+function refreshSend(){
+  const ready=contactReady();
+  el('send-order').disabled=!ready||!receipt?.length;
+  el('send-note').textContent=tr(ready?(orderContact.channel==='whatsapp'?'sendWhatsapp':'sendEmail'):'sendPending');
+  if(ready){
+    document.querySelector('[data-i18n="previewOnly"]').textContent=tr('orderRequest');
+    document.querySelector('[data-i18n="previewNote"]').textContent=tr('contactPreview');
+    document.querySelector('[data-i18n="cartNote"]').textContent=tr('contactCart');
+  }
+  setLocationStatus(locationStatus);
+  if(!el('send-feedback').hidden)el('send-feedback').textContent=tr('sentComposer');
+}
+el('send-order').onclick=()=>{
+  if(!contactReady()||!validRequest())return;
+  const message=encodeURIComponent(formatOrder(false));
+  const url=orderContact.channel==='whatsapp'?'https://wa.me/'+orderContact.recipient+'?text='+message:'mailto:'+orderContact.recipient+'?subject='+encodeURIComponent(tr('inquiryHeader'))+'&body='+message;
+  const a=document.createElement('a');a.href=url;
+  if(orderContact.channel==='whatsapp'){a.target='_blank';a.rel='noopener noreferrer'}
+  a.click();
+  el('send-feedback').textContent=tr('sentComposer');el('send-feedback').hidden=false;
+};
+el('download').onclick=()=>{
+  const text=formatOrder(true);
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));
   a.download='EILORA-draft.txt';
@@ -251,7 +326,7 @@ function applyLanguage(){
   });
   toggleMenu(false);
   setPaused(document.querySelector('.hero').classList.contains('paused'));
-  renderCollections();renderCart();filterCards();
+  renderCollections();renderCart();filterCards();refreshSend();
   if(current!==undefined && el('details').open){
     el('name').textContent=nameFor(products[current]); el('description').textContent=descriptionFor(products[current]); updateDetailPhoto(); updatePrice();
   }

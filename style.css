@@ -297,3 +297,11 @@ article{text-align:start}
 /* Rebalance the signature-only wordmark on each collection cover. */
 .collection-wordmark{top:11%}
 @media(max-width:720px){.collection-wordmark{top:10%}}
+
+/* Checkout contact & location */
+#draft label{font-weight:600;font-size:14px}
+#get-location{margin-top:9px;min-height:40px;padding:8px 15px;font-size:13px}
+#location-feedback,#send-note,.order-feedback{font-size:13px;line-height:1.6;max-width:100%;margin:10px 0}
+#send-order{width:100%;margin:8px 0 2px;font-weight:700;min-height:48px}
+#draft .panel{padding-bottom:24px}
+#customer-location{overflow:hidden;text-overflow:ellipsis}
