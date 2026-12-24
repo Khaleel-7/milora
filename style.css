@@ -307,3 +307,20 @@ article{text-align:start}
 #customer-location{overflow:hidden;text-overflow:ellipsis}
 
 #customer-phone{font-variant-numeric:tabular-nums;text-align:start}
+
+/* How-to-order video: native playback and matching glass controls. */
+.hero-actions{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px}
+.order-guide-trigger{white-space:nowrap;gap:7px}
+.order-guide-icon{flex-shrink:0}
+#nav .order-guide-trigger{padding-inline:14px}
+#order-guide{width:min(470px,94vw);max-height:94dvh;text-align:center;padding:14px 16px 10px;overflow-y:auto}
+.order-guide-header{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:10px}
+.order-guide-header h2{font-size:clamp(22px,5vw,28px);margin:0;text-align:start}
+#order-guide .order-guide-header form{position:static;margin:0;flex-shrink:0}
+#order-guide .order-guide-header form button{width:40px;height:40px;min-height:40px}
+.order-guide-media{display:grid;place-items:center;border-radius:13px;overflow:hidden;background:#f2eadb}
+#order-guide-video{display:block;width:auto;max-width:100%;height:min(72dvh,710px);max-height:72dvh;object-fit:contain;aspect-ratio:9/16;background:#f2eadb}
+.order-guide-note{font-size:12px;margin:8px auto 0;opacity:.75}
+.order-guide-fallback{display:inline-block;text-decoration:underline;margin-top:8px}
+[data-theme=dark] .order-guide-media,[data-theme=dark] #order-guide-video{background:#211d19}
+@media(max-width:760px){.hero-actions{gap:8px}.hero-actions .action,.hero-actions button{font-size:13px;padding:10px 14px}.hero-actions .order-guide-trigger{min-height:44px}#nav{flex-wrap:wrap}#nav .order-guide-trigger{font-size:13px;min-height:38px;padding:7px 12px}#order-guide{width:min(430px,94vw);padding:12px 10px 9px}#order-guide-video{height:min(73dvh,710px);max-height:73dvh}}

@@ -29,6 +29,8 @@ Object.assign(dictionaries.ar,{
 });
 Object.assign(dictionaries.en,{customerPhone:'Mobile number',phonePlaceholder:'07X XXX XXXX',invalidPhone:'Enter a valid mobile number (8–15 digits).',sendWhatsapp:'Opens WhatsApp with your order, name, mobile number, location, date and notes. Review the message and tap Send in WhatsApp.'});
 Object.assign(dictionaries.ar,{customerPhone:'رقم الموبايل',phonePlaceholder:'07X XXX XXXX',invalidPhone:'أدخل رقم موبايل صحيحًا (8–15 رقمًا).',sendWhatsapp:'يفتح واتساب برسالة تتضمن طلبك واسمك ورقم موبايلك وموقعك وتاريخ الاستلام وملاحظاتك. راجع الرسالة واضغط إرسال داخل واتساب.'});
+Object.assign(dictionaries.en,{howToOrder:'How to Order',orderGuideNote:'Arabic video · 32 seconds',openOrderVideo:'Open video'});
+Object.assign(dictionaries.ar,{howToOrder:'طريقة الطلب',orderGuideNote:'فيديو توضيحي · ٣٢ ثانية',openOrderVideo:'افتح الفيديو'});
 const collectionList=[{"id":"cakes","en":"Signature Cakes","ar":"الكيك المميز","products":["chocolate-cake","biscuit-caramel-flan","lemon-poppy-seed-cake","chocolate-cheesecake","lazy-cake","toffee-cake"]},{"id":"traditional","en":"Traditional Bakes","ar":"المخبوزات التراثية","products":["kaak-rings","filled-kaak"]},{"id":"bites","en":"Sweet Bites","ar":"حلويات صغيرة","products":["banoffee-balls","cupcakes","kitkat-fingers","chocolate-fondant"]}];
 const requestedCollection=new URLSearchParams(location.search).get('collection');
 const activeCollection=collectionList.find(c=>c.id===requestedCollection);
@@ -353,3 +355,26 @@ function applyTheme(){
 el('language').onclick=()=>{language=language==='ar'?'en':'ar';applyLanguage()};
 el('theme').onclick=()=>{theme=theme==='dark'?'light':'dark';applyTheme()};
 applyLanguage();
+
+// A native, accessible video dialog; playback starts only when the customer presses Play.
+const guide=el('order-guide'), guideVideo=el('order-guide-video');
+let guideOpener=null;
+document.querySelectorAll('[data-order-guide]').forEach(button=>{
+  button.addEventListener('click',()=>{
+    guideOpener=button;
+    if(!guide.open)guide.showModal();
+  });
+});
+guide.addEventListener('close',()=>{
+  guideVideo.pause();
+  if(guideOpener?.getClientRects().length)guideOpener.focus({preventScroll:true});
+  else if(guideOpener)el('menu').focus({preventScroll:true});
+});
+guide.addEventListener('click',event=>{
+  if(event.target!==guide)return;
+  const r=guide.getBoundingClientRect();
+  if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)guide.close();
+});
+const showVideoFallback=()=>{guide.querySelector('.order-guide-fallback').hidden=false};
+guideVideo.addEventListener('error',showVideoFallback);
+guideVideo.querySelector('source').addEventListener('error',showVideoFallback);
