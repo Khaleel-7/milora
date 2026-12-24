@@ -13,7 +13,7 @@ const tr=key=>dictionaries[language][key]||key;
 const nameFor=(product)=>language==='ar'?(product.nameAr||arabicProducts[products.indexOf(product)]?.[0]||product.name):product.name;
 const descriptionFor=(product)=>language==='ar'?(product.textAr||arabicProducts[products.indexOf(product)]?.[1]||product.text):product.text;
 const money = n => n.toFixed(2)+' '+tr('currency');
-const path = product => 'images/clean-'+product.image+'.webp';
+const path = product => 'images/ivory-'+product.image+'.webp';
 function renderCollections(){
   el('collection-home').hidden=isCollectionPage;
   el('collection-page').hidden=!isCollectionPage;
@@ -25,7 +25,7 @@ function renderCollections(){
     const cover=document.createElement('div');cover.className='collection-cover';
     const photo=document.createElement('img');photo.src='images/collection-'+c.id+'.webp';photo.alt='';photo.loading='lazy';
     const wordmark=document.createElement('div');wordmark.className='collection-wordmark';wordmark.setAttribute('aria-hidden','true');
-    wordmark.innerHTML='<svg viewBox="0 0 666 194" focusable="false"><use href="#mark"/></svg><span>by rula</span>';
+    wordmark.innerHTML='<svg viewBox="0 0 666 194" focusable="false"><use href="#mark"/></svg>';
     cover.append(photo,wordmark);
     const caption=document.createElement('div');caption.className='collection-caption';
     const heading=document.createElement('h3');heading.textContent=c[language];
@@ -40,7 +40,7 @@ function renderCollections(){
     if(c.id===requestedCollection)link.setAttribute('aria-current','page');
     tabs.append(link);
   });
-  if(isCollectionPage)document.title=(activeCollection?activeCollection[language]:tr('desserts'))+' | EILORA by rula';
+  if(isCollectionPage)document.title=(activeCollection?activeCollection[language]:tr('desserts'))+' | EILORA';
 }
 let current, quantity, photoIndex=0;
 let basket = {};
@@ -122,7 +122,7 @@ function showDetails(i){
 }
 function updateDetailPhoto(){
   const product=products[current], photos=[product.image,...(product.gallery||[])];
-  el('picture').src='images/clean-'+photos[photoIndex]+'.webp';
+  el('picture').src='images/ivory-'+photos[photoIndex]+'.webp';
   el('picture').alt=nameFor(product);
   const multiple=photos.length>1;
   el('photo-next').hidden=!multiple;
@@ -210,7 +210,7 @@ el('review').onclick=()=>{
 el('edit').onclick=()=>{el('draft').close();el('bag').click()};
 el('download').onclick=()=>{
   if(!el('pickup').reportValidity()) return;
-  const text=['EILORA by rula | '+tr('draftHeader'),el('summary').textContent,
+  const text=['EILORA | '+tr('draftHeader'),el('summary').textContent,
     tr('pickup')+': '+(el('pickup').value||tr('notSelected')),
     tr('requests')+': '+el('notes').value,tr('draftDisclaimer')].join('\n\n');
   const a=document.createElement('a');
@@ -233,7 +233,7 @@ motionButton.onclick=()=>setPaused(!document.querySelector('.hero').classList.co
 function applyLanguage(){
   document.documentElement.lang=language;
   document.documentElement.dir=language==='ar'?'rtl':'ltr';
-  document.title=language==='ar'?'EILORA by rula | كيك وحلويات':'EILORA by rula | Cakes & Desserts';
+  document.title=language==='ar'?'EILORA | كيك وحلويات':'EILORA | Cakes & Desserts';
   document.querySelectorAll('[data-i18n]').forEach(node=>node.textContent=tr(node.dataset.i18n));
   document.querySelectorAll('[data-placeholder]').forEach(node=>node.placeholder=tr(node.dataset.placeholder));
   document.querySelectorAll('[data-aria]').forEach(node=>node.setAttribute('aria-label',tr(node.dataset.aria)));

@@ -1,6 +1,6 @@
-# EILORA by Rula
+# EILORA
 
-A responsive dessert storefront with five desserts, favorites, a shopping cart and a downloadable order preview.
+A responsive dessert storefront with twelve desserts across three collections, favorites, a shopping cart and a downloadable order preview.
 
 ## Local preview
 
