@@ -305,3 +305,5 @@ article{text-align:start}
 #send-order{width:100%;margin:8px 0 2px;font-weight:700;min-height:48px}
 #draft .panel{padding-bottom:24px}
 #customer-location{overflow:hidden;text-overflow:ellipsis}
+
+#customer-phone{font-variant-numeric:tabular-nums;text-align:start}

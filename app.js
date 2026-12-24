@@ -27,6 +27,8 @@ Object.assign(dictionaries.ar,{
   contactPreview:'أسعار تجريبية بالدينار الأردني. يتم تأكيد الطلبات من إيلورا.',contactCart:'أسعار تجريبية · الطلب بانتظار التأكيد.',
   orderRequest:'طلب جديد',missingLocation:'أدخل موقعك أو رابط الخرائط.',missingName:'أدخل اسمك الكامل.'
 });
+Object.assign(dictionaries.en,{customerPhone:'Mobile number',phonePlaceholder:'07X XXX XXXX',invalidPhone:'Enter a valid mobile number (8–15 digits).',sendWhatsapp:'Opens WhatsApp with your order, name, mobile number, location, date and notes. Review the message and tap Send in WhatsApp.'});
+Object.assign(dictionaries.ar,{customerPhone:'رقم الموبايل',phonePlaceholder:'07X XXX XXXX',invalidPhone:'أدخل رقم موبايل صحيحًا (8–15 رقمًا).',sendWhatsapp:'يفتح واتساب برسالة تتضمن طلبك واسمك ورقم موبايلك وموقعك وتاريخ الاستلام وملاحظاتك. راجع الرسالة واضغط إرسال داخل واتساب.'});
 const collectionList=[{"id":"cakes","en":"Signature Cakes","ar":"الكيك المميز","products":["chocolate-cake","biscuit-caramel-flan","lemon-poppy-seed-cake","chocolate-cheesecake","lazy-cake","toffee-cake"]},{"id":"traditional","en":"Traditional Bakes","ar":"المخبوزات التراثية","products":["kaak-rings","filled-kaak"]},{"id":"bites","en":"Sweet Bites","ar":"حلويات صغيرة","products":["banoffee-balls","cupcakes","kitkat-fingers","chocolate-fondant"]}];
 const requestedCollection=new URLSearchParams(location.search).get('collection');
 const activeCollection=collectionList.find(c=>c.id===requestedCollection);
@@ -250,19 +252,24 @@ el('get-location').onclick=()=>{
     el('get-location').disabled=false;setLocationStatus('locationSuccess');
   },()=>{el('get-location').disabled=false;setLocationStatus('locationError')},{enableHighAccuracy:false,timeout:12000,maximumAge:60000});
 };
-for(const key of ['customer-name','customer-location'])el(key).addEventListener('input',()=>el(key).setCustomValidity(''));
+for(const key of ['customer-name','customer-phone','customer-location'])el(key).addEventListener('input',()=>el(key).setCustomValidity(''));
 function validRequest(){
   if(!receipt.length)return false;
-  const name=el('customer-name'),location=el('customer-location');
+  const name=el('customer-name'),phone=el('customer-phone'),location=el('customer-location');
+  const normalized=phone.value.trim().replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-0x660)).replace(/[۰-۹]/g,c=>String(c.charCodeAt(0)-0x6f0));
+  const digits=normalized.replace(/[^0-9]/g,'');
+  const phoneOK=/^\+?[0-9][0-9 ()-]*$/.test(normalized)&&digits.length>=8&&digits.length<=15;
   name.setCustomValidity(name.value.trim()?'':tr('missingName'));
+  phone.setCustomValidity(phoneOK?'':tr('invalidPhone'));
   location.setCustomValidity(location.value.trim()?'':tr('missingLocation'));
-  return name.reportValidity()&&el('pickup').reportValidity()&&location.reportValidity();
+  return name.reportValidity()&&phone.reportValidity()&&location.reportValidity()&&el('pickup').reportValidity();
 }
 function formatOrder(isDraft){
   return [isDraft?'EILORA | '+tr('draftHeader'):tr('inquiryHeader'),el('summary').textContent,
     tr('customerName')+': '+(el('customer-name').value.trim()||tr('notSelected')),
-    tr('pickup')+': '+(el('pickup').value||tr('notSelected')),
+    tr('customerPhone')+': '+(el('customer-phone').value.trim()||tr('notSelected')),
     tr('customerLocation')+': '+(el('customer-location').value.trim()||tr('notSelected')),
+    tr('pickup')+': '+(el('pickup').value||tr('notSelected')),
     tr('requests')+': '+(el('notes').value.trim()||tr('notSelected')),isDraft?tr('draftDisclaimer'):tr('inquiryDisclaimer')].join('\n\n');
 }
 function refreshSend(){
