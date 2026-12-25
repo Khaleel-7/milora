@@ -49,6 +49,8 @@ Object.assign(dictionaries.ar,{
  missingPayment:'يرجى اختيار طريقة الدفع.',noPaymentYet:'لم يتم تحصيل أي دفعة عبر الموقع.',
  sendWhatsapp:'يفتح واتساب برسالة تتضمن طلبك وطريقة الدفع المختارة. راجع الرسالة واضغط إرسال داخل واتساب.'
 });
+Object.assign(dictionaries.en,{pickupNotice:'Made to order. Please choose tomorrow or a later date.',pickupTooEarly:'Same-day pickup is unavailable. Please select tomorrow or a later date.'});
+Object.assign(dictionaries.ar,{pickupNotice:'حلوياتنا تُحضّر حسب الطلب. اختر موعد الاستلام من الغد فصاعدًا.',pickupTooEarly:'الاستلام في نفس اليوم غير متاح. اختر الغد أو تاريخًا لاحقًا.'});
 const collectionList=[{"id":"cakes","en":"Signature Cakes","ar":"الكيك المميز","products":["chocolate-cake","biscuit-caramel-flan","lemon-poppy-seed-cake","chocolate-cheesecake","lazy-cake","toffee-cake"]},{"id":"traditional","en":"Traditional Bakes","ar":"المخبوزات التراثية","products":["kaak-rings","filled-kaak"]},{"id":"bites","en":"Sweet Bites","ar":"حلويات صغيرة","products":["banoffee-balls","cupcakes","kitkat-fingers","chocolate-fondant"]}];
 const requestedCollection=new URLSearchParams(location.search).get('collection');
 const activeCollection=collectionList.find(c=>c.id===requestedCollection);
@@ -248,9 +250,23 @@ el('bag').onclick=()=>el('cart').showModal();
 el('back').onclick=()=>el('cart').close();
 renderCart();
 filterCards();
+// Pickup dates follow the Jordanian calendar, even on devices in other time zones.
+function earliestPickupDate(now=new Date()){
+  const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Amman',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now);
+  const part=type=>Number(parts.find(p=>p.type===type).value);
+  return new Date(Date.UTC(part('year'),part('month')-1,part('day')+1)).toISOString().slice(0,10);
+}
+function refreshPickupLimit(defaultDate=false){
+  const pickup=el('pickup');
+  pickup.min=earliestPickupDate();
+  if(defaultDate&&(!pickup.value||pickup.value<pickup.min))pickup.value=pickup.min;
+  pickup.setCustomValidity(pickup.value&&pickup.value<pickup.min?tr('pickupTooEarly'):'');
+  return pickup;
+}
+el('pickup').addEventListener('input',()=>refreshPickupLimit());
+el('pickup').addEventListener('focus',()=>refreshPickupLimit());
 el('review').onclick=()=>{
-  const now=new Date();
-  el('pickup').min=new Date(now-now.getTimezoneOffset()*60000).toISOString().slice(0,10);
+  refreshPickupLimit(true);
   el('summary').textContent=receipt.join('\n')+'\n'+el('sum').textContent;
   el('cart').close();
   el('send-feedback').hidden=true;
@@ -296,7 +312,8 @@ function validRequest(){
   name.setCustomValidity(name.value.trim()?'':tr('missingName'));
   phone.setCustomValidity(phoneOK?'':tr('invalidPhone'));
   location.setCustomValidity(location.value.trim()?'':tr('missingLocation'));
-  return name.reportValidity()&&phone.reportValidity()&&location.reportValidity()&&el('pickup').reportValidity()&&validPayment();
+  const pickup=refreshPickupLimit();
+  return name.reportValidity()&&phone.reportValidity()&&location.reportValidity()&&pickup.reportValidity()&&validPayment();
 }
 function formatOrder(isDraft){
   return [isDraft?'EILORA | '+tr('draftHeader'):tr('inquiryHeader'),el('summary').textContent,
@@ -329,6 +346,7 @@ el('send-order').onclick=()=>{
   el('send-feedback').textContent=tr('sentComposer');el('send-feedback').hidden=false;
 };
 el('download').onclick=()=>{
+  if(!refreshPickupLimit().reportValidity())return;
   const text=formatOrder(true);
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));
@@ -368,7 +386,7 @@ function applyLanguage(){
   });
   toggleMenu(false);
   setPaused(document.querySelector('.hero').classList.contains('paused'));
-  renderCollections();renderCart();filterCards();refreshSend();refreshPayment();
+  renderCollections();renderCart();filterCards();refreshSend();refreshPayment();refreshPickupLimit();
   if(current!==undefined && el('details').open){
     el('name').textContent=nameFor(products[current]); el('description').textContent=descriptionFor(products[current]); updateDetailPhoto(); updatePrice();
   }
