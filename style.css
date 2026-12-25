@@ -335,3 +335,12 @@ article{text-align:start}
 #draft .payment-choice input{appearance:auto;min-width:16px;width:17px;height:17px;flex:0 0 auto;accent-color:#967641;padding:0;margin:0}
 #payment-info{font-size:12.5px;line-height:1.6;margin:9px 0 0;max-width:none;overflow-wrap:anywhere}
 @media(max-width:350px){#draft .payment-choice{gap:4px;font-size:13px}}
+
+/* Guide lives only in the header, including the visible mobile header. */
+.header-order-guide{flex-shrink:0}
+.header-order-guide .order-guide-trigger{padding-inline:14px}
+@media(max-width:760px){
+ .header-order-guide{order:2;flex-basis:100%;display:flex;justify-content:center}
+ .header-order-guide .order-guide-trigger{font-size:13px;min-height:38px;padding:7px 16px}
+ #products,#about{scroll-margin-top:122px}
+}
