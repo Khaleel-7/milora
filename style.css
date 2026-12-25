@@ -175,7 +175,7 @@ article .cake-preview img{width:100%;height:100%;aspect-ratio:1;object-fit:cover
 .detail-photo #picture{width:100%;height:auto;max-height:72dvh;aspect-ratio:auto;object-fit:contain;object-position:center;transform:none}
 .cart-thumb{float:left;display:block;overflow:hidden;width:54px;aspect-ratio:1;border-radius:8px;margin-right:14px}
 #items .cart-thumb img{float:none;margin:0;width:100%;height:100%;object-fit:cover;object-position:center bottom}
-.hero-photo{background-image:url('images/clean-chocolate-cheesecake-v2.webp')}
+.hero-photo{background-image:url('images/white-chocolate-cheesecake-hero.webp')}
 @media(max-width:760px){
  .detail-photo #picture{max-height:36dvh}
  article h3{font-weight:700}
