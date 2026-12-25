@@ -16,3 +16,7 @@ const products = [
 ];
 const sizes = ['Small','Medium','Large'];
 const extras = [0,5,10];
+
+// Offline browsing fallback; prices are reloaded from the management API before ordering.
+const categoryBySlug={ 'kaak-rings':'traditional','filled-kaak':'traditional','banoffee-balls':'bites','cupcakes':'bites','kitkat-fingers':'bites','chocolate-fondant':'bites' };
+products.forEach(p=>{p.category=categoryBySlug[p.image]||'cakes';p.variants=sizes.map((size,i)=>({size,price:p.price+extras[i],panSize:''}));});

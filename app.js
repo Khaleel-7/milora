@@ -51,7 +51,10 @@ Object.assign(dictionaries.ar,{
 });
 Object.assign(dictionaries.en,{pickupNotice:'Made to order. Please choose tomorrow or a later date.',pickupTooEarly:'Same-day pickup is unavailable. Please select tomorrow or a later date.'});
 Object.assign(dictionaries.ar,{pickupNotice:'حلوياتنا تُحضّر حسب الطلب. اختر موعد الاستلام من الغد فصاعدًا.',pickupTooEarly:'الاستلام في نفس اليوم غير متاح. اختر الغد أو تاريخًا لاحقًا.'});
-const collectionList=[{"id":"cakes","en":"Signature Cakes","ar":"الكيك المميز","products":["chocolate-cake","biscuit-caramel-flan","lemon-poppy-seed-cake","chocolate-cheesecake","lazy-cake","toffee-cake"]},{"id":"traditional","en":"Traditional Bakes","ar":"المخبوزات التراثية","products":["kaak-rings","filled-kaak"]},{"id":"bites","en":"Sweet Bites","ar":"حلويات صغيرة","products":["banoffee-balls","cupcakes","kitkat-fingers","chocolate-fondant"]}];
+const collectionList=[{id:'cakes',en:'Signature Cakes',ar:'الكيك المميز'},{id:'traditional',en:'Traditional Bakes',ar:'المخبوزات التراثية'},{id:'bites',en:'Sweet Bites',ar:'حلويات صغيرة'}].map(c=>({...c,products:products.filter(p=>p.category===c.id).map(p=>p.image)}));
+const priceFor=(p,i)=>p.variants[Number(i)].price;
+const orderApi=globalThis.EILORA_ORDER_API===undefined?'':globalThis.EILORA_ORDER_API;
+const ordersAvailable=orderApi!==null && globalThis.EILORA_CATALOG_READY!==false;
 const requestedCollection=new URLSearchParams(location.search).get('collection');
 const activeCollection=collectionList.find(c=>c.id===requestedCollection);
 const isCollectionPage=Boolean(activeCollection)||requestedCollection==='all';
@@ -63,7 +66,7 @@ const nameFor=(product)=>language==='ar'?(product.nameAr||arabicProducts[product
 const descriptionFor=(product)=>language==='ar'?(product.textAr||arabicProducts[products.indexOf(product)]?.[1]||product.text):product.text;
 const money = n => n.toFixed(2)+' '+tr('currency');
 const photoPath = id => 'images/ivory-'+id+(id==='chocolate-cheesecake'?'-v2':'')+'.webp';
-const path = product => photoPath(product.image);
+const path = product => photoPath(product.photo || product.image);
 function renderCollections(){
   el('collection-home').hidden=isCollectionPage;
   el('collection-page').hidden=!isCollectionPage;
@@ -94,7 +97,14 @@ function renderCollections(){
 }
 let current, quantity, photoIndex=0;
 let basket = {};
-try { basket = JSON.parse(localStorage.getItem('milora-v2')) || {}; } catch {}
+try {
+  const old=JSON.parse(localStorage.getItem('milora-v2')) || {};
+  const legacySlugs=['chocolate-cake','biscuit-caramel-flan','lemon-poppy-seed-cake','chocolate-cheesecake','lazy-cake','kaak-rings','banoffee-balls','cupcakes','filled-kaak','kitkat-fingers','toffee-cake','chocolate-fondant'];
+  for(const [key,qty] of Object.entries(old)){
+    const [id,size]=key.split(':');const slug=/^\d+$/.test(id)?legacySlugs[Number(id)]:id;
+    if(slug&&['0','1','2'].includes(size)&&Number.isSafeInteger(qty)&&qty>0)basket[slug+':'+size]=Math.min(99,(basket[slug+':'+size]||0)+qty);
+  }
+} catch {}
 const favorites=new Set();
 try {for(const id of JSON.parse(localStorage.getItem('milora-likes')||'[]')) favorites.add(id)}catch{}
 let savedOnly=false;
@@ -123,7 +133,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')toggleMenu(false)});
 products.forEach((product,i)=>{
   const card = document.createElement('article');
   card.innerHTML = '<img><h3></h3><div class="line"><strong></strong><button>View Details</button></div>';
-  card.querySelector('img').src = path(product);
+  card.querySelector('img').src = path(product); card.querySelector('img').onerror=function(){this.onerror=null;this.src='images/wordmark.png'};
   card.querySelector('img').alt = nameFor(product);
   card.querySelector('h3').textContent = nameFor(product);
   card.querySelector('strong').textContent = money(product.price);
@@ -171,8 +181,8 @@ function showDetails(i){
   el('details').scrollTop=0;
 }
 function updateDetailPhoto(){
-  const product=products[current], photos=[product.image,...(product.gallery||[])];
-  el('picture').src=photoPath(photos[photoIndex]);
+  const product=products[current], photos=[product.photo||product.image,...(product.gallery||[])];
+  el('picture').src=photoPath(photos[photoIndex]);el('picture').onerror=function(){this.onerror=null;this.src='images/wordmark.png'};
   el('picture').alt=nameFor(product);
   const multiple=photos.length>1;
   el('photo-next').hidden=!multiple;
@@ -183,16 +193,18 @@ function updateDetailPhoto(){
 }
 el('photo-next').onclick=()=>{const product=products[current];photoIndex=(photoIndex+1)%(1+(product.gallery||[]).length);updateDetailPhoto()};
 function updatePrice(){
+  const p=products[current];[...el('size').options].forEach((o,i)=>{const v=p.variants[i];o.textContent=tr(['small','medium','large'][i])+(v.panSize?' · '+v.panSize:'')+' · '+money(v.price)});
+
   el('qty').textContent=quantity;
   el('minus').disabled=quantity===1;
-  el('total').textContent=money((products[current].price+extras[el('size').selectedIndex])*quantity);
+  el('total').textContent=money(priceFor(products[current],el('size').selectedIndex)*quantity);
 }
-el('plus').onclick=()=>{quantity++;updatePrice()};
+el('plus').onclick=()=>{quantity=Math.min(99,quantity+1);updatePrice()};
 el('minus').onclick=()=>{quantity=Math.max(1,quantity-1);updatePrice()};
 el('size').onchange=updatePrice;
 el('add').onclick=()=>{
   const key=products[current].image+':'+el('size').selectedIndex;
-  basket[key]=(basket[key]||0)+quantity;
+  basket[key]=Math.min(99,(basket[key]||0)+quantity);
   renderCart();
   el('details').close();
   el('bag').click();
@@ -207,14 +219,14 @@ function renderCart(){
     const [id,s]=key.split(':');
     const i=products.findIndex(p=>p.image===id);
     if(!products[i] || !sizes[s] || !Number.isSafeInteger(n) || n<1) continue;
-    const subtotal=(products[i].price+extras[s])*n;
+    const subtotal=priceFor(products[i],s)*n;
     count+=n;
     sum+=subtotal;
     const row=document.createElement('section');
     row.textContent=nameFor(products[i])+' · '+tr(['small','medium','large'][Number(s)])+' · '+money(subtotal);
     receipt.push(n+' × '+row.textContent);
     const thumb=document.createElement('img');
-    thumb.src=path(products[i]);
+    thumb.src=path(products[i]);thumb.onerror=function(){this.onerror=null;this.src='images/wordmark.png'};
     thumb.alt='';
     const thumbFrame=document.createElement("span");
     thumbFrame.className="cart-thumb";
@@ -235,7 +247,7 @@ function renderCart(){
     }
     control('−',n-1);
     controls.append(String(n));
-    control('+',n+1);
+    control('+',Math.min(99,n+1));
     control(tr('remove'),0);
     row.append(controls);
     list.append(row);
@@ -266,7 +278,7 @@ function refreshPickupLimit(defaultDate=false){
 el('pickup').addEventListener('input',()=>refreshPickupLimit());
 el('pickup').addEventListener('focus',()=>refreshPickupLimit());
 el('review').onclick=()=>{
-  refreshPickupLimit(true);
+  refreshPickupLimit(true);lastOrder=null;el('send-feedback').hidden=true;
   el('summary').textContent=receipt.join('\n')+'\n'+el('sum').textContent;
   el('cart').close();
   el('send-feedback').hidden=true;
@@ -322,28 +334,49 @@ function formatOrder(isDraft){
     tr('customerLocation')+': '+(el('customer-location').value.trim()||tr('notSelected')),
     tr('pickup')+': '+(el('pickup').value||tr('notSelected')),
     tr('requests')+': '+(el('notes').value.trim()||tr('notSelected')),
-    tr('paymentMethod')+': '+tr(paymentKeys[selectedPayment()]?.[1]||'notSelected'),tr('noPaymentYet'),isDraft?tr('draftDisclaimer'):tr('inquiryDisclaimer')].join('\n\n');
+    tr('paymentMethod')+': '+tr(paymentKeys[selectedPayment()]?.[1]||'notSelected'),isDraft?tr('draftDisclaimer'):tr('inquiryDisclaimer')].join('\n\n');
+}
+Object.assign(dictionaries.en,{submitRequest:'Submit order request',submitNote:'Your request goes directly to EILORA. We will contact you to confirm availability and price. No payment is collected.',sending:'Submitting…',submitted:'Request received',sendFailed:'We could not submit your request. Please try again.',whatsappOptional:'Send order reference on WhatsApp (optional)',contactPreview:'Made to order · EILORA confirms availability and final price.',contactCart:'Review your cart and submit a request.'});
+Object.assign(dictionaries.ar,{submitRequest:'إرسال طلبك',submitNote:'يُسجّل طلبك لدى إيلورا. سنتواصل معك لتأكيد التوفر والسعر. لا يتم تحصيل أي دفعة.',sending:'جاري الإرسال…',submitted:'تم استلام طلبك',sendFailed:'تعذر تسجيل الطلب. يرجى المحاولة مرة أخرى.',whatsappOptional:'إرسال رقم الطلب عبر واتساب (اختياري)',contactPreview:'حلويات تُحضّر حسب الطلب · نؤكد التوفر والسعر النهائي.',contactCart:'راجع سلتك وأرسل الطلب.'});
+let submitting=false,lastRequest=null,lastOrder=null,submittedMessage='';
+Object.assign(dictionaries.en,{orderUnavailable:'Online ordering is not connected in this test preview. No order will be submitted.'});
+Object.assign(dictionaries.ar,{orderUnavailable:'الطلب الإلكتروني غير متصل في نسخة الاختبار. لن يتم إرسال طلب.'});
+const waMessage=()=>lastOrder?'EILORA · '+lastOrder.code+'\n\n'+submittedMessage:'';
+function showSuccess(){
+  if(!lastOrder)return;
+  const box=el('send-feedback');box.replaceChildren();
+  const strong=document.createElement('strong');strong.textContent=tr('submitted')+' · '+lastOrder.code;
+  const a=document.createElement('a');a.href='https://wa.me/'+orderContact.recipient+'?text='+encodeURIComponent(waMessage());a.target='_blank';a.rel='noopener noreferrer';a.textContent=tr('whatsappOptional');a.style.display='block';a.style.marginTop='10px';a.style.textDecoration='underline';box.append(strong,a);box.hidden=false;
 }
 function refreshSend(){
   const ready=contactReady();
-  el('send-order').disabled=!ready||!receipt?.length;
-  el('send-note').textContent=tr(ready?(orderContact.channel==='whatsapp'?'sendWhatsapp':'sendEmail'):'sendPending');
+  el('send-order').disabled=!ordersAvailable||submitting||!receipt?.length; el('send-order').textContent=submitting?tr('sending'):tr('submitRequest');
+  el('send-note').textContent=tr(ordersAvailable?'submitNote':'orderUnavailable');
   if(ready){
     document.querySelector('[data-i18n="previewOnly"]').textContent=tr('orderRequest');
     document.querySelector('[data-i18n="previewNote"]').textContent=tr('contactPreview');
     document.querySelector('[data-i18n="cartNote"]').textContent=tr('contactCart');
   }
   setLocationStatus(locationStatus);
-  if(!el('send-feedback').hidden)el('send-feedback').textContent=tr('sentComposer');
+  if(!el('send-feedback').hidden&&lastOrder)showSuccess();
 }
-el('send-order').onclick=()=>{
-  if(!contactReady()||!validRequest())return;
-  const message=encodeURIComponent(formatOrder(false));
-  const url=orderContact.channel==='whatsapp'?'https://wa.me/'+orderContact.recipient+'?text='+message:'mailto:'+orderContact.recipient+'?subject='+encodeURIComponent(tr('inquiryHeader'))+'&body='+message;
-  const a=document.createElement('a');a.href=url;
-  if(orderContact.channel==='whatsapp'){a.target='_blank';a.rel='noopener noreferrer'}
-  a.click();
-  el('send-feedback').textContent=tr('sentComposer');el('send-feedback').hidden=false;
+el('send-order').onclick=async()=>{
+  if(!ordersAvailable||submitting||!validRequest())return;
+  const items=Object.entries(basket).map(([key,quantity])=>{const [slug,i]=key.split(':');const product=products.find(p=>p.image===slug);return product&&sizes[i]&&Number.isSafeInteger(quantity)&&quantity>=1?{slug,size:sizes[i],quantity,expected_price:priceFor(product,i)}:null;}).filter(Boolean);
+  const payload={customer_name:el('customer-name').value.trim(),phone:el('customer-phone').value.trim(),location:el('customer-location').value.trim(),pickup_date:el('pickup').value,notes:el('notes').value.trim(),payment_method:selectedPayment(),items};
+  const fingerprint=JSON.stringify(payload);
+  const messageSnapshot=formatOrder(false);
+  if(lastRequest?.fingerprint!==fingerprint)lastRequest={fingerprint,key:globalThis.crypto?.randomUUID?.()||('req-'+Date.now()+'-'+Math.random().toString(36).slice(2))};
+  payload.request_key=lastRequest.key;
+  submitting=true;lastOrder=null;el('send-feedback').hidden=true;refreshSend();
+  try{
+    const response=await fetch(orderApi+'/api/orders',{credentials:'omit',method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+    const result=await response.json();
+    if(!response.ok)throw Error(typeof result.detail==='string'?result.detail:tr('sendFailed'));
+    if(typeof result.code!=='string'||!Number.isInteger(result.total))throw Error(tr('sendFailed'));
+    lastOrder=result;submittedMessage=messageSnapshot;lastRequest=null;basket={};renderCart();showSuccess();
+  }catch(error){el('send-feedback').textContent=error.message||tr('sendFailed');el('send-feedback').hidden=false;}
+  finally{submitting=false;refreshSend();}
 };
 el('download').onclick=()=>{
   if(!refreshPickupLimit().reportValidity())return;
@@ -429,3 +462,4 @@ guide.addEventListener('click',event=>{
 const showVideoFallback=()=>{guide.querySelector('.order-guide-fallback').hidden=false};
 guideVideo.addEventListener('error',showVideoFallback);
 guideVideo.querySelector('source').addEventListener('error',showVideoFallback);
+
