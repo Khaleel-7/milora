@@ -60,7 +60,8 @@ const tr=key=>dictionaries[language][key]||key;
 const nameFor=(product)=>language==='ar'?(product.nameAr||arabicProducts[products.indexOf(product)]?.[0]||product.name):product.name;
 const descriptionFor=(product)=>language==='ar'?(product.textAr||arabicProducts[products.indexOf(product)]?.[1]||product.text):product.text;
 const money = n => n.toFixed(2)+' '+tr('currency');
-const path = product => 'images/ivory-'+product.image+'.webp';
+const photoPath = id => 'images/ivory-'+id+(id==='chocolate-cheesecake'?'-v2':'')+'.webp';
+const path = product => photoPath(product.image);
 function renderCollections(){
   el('collection-home').hidden=isCollectionPage;
   el('collection-page').hidden=!isCollectionPage;
@@ -169,7 +170,7 @@ function showDetails(i){
 }
 function updateDetailPhoto(){
   const product=products[current], photos=[product.image,...(product.gallery||[])];
-  el('picture').src='images/ivory-'+photos[photoIndex]+'.webp';
+  el('picture').src=photoPath(photos[photoIndex]);
   el('picture').alt=nameFor(product);
   const multiple=photos.length>1;
   el('photo-next').hidden=!multiple;

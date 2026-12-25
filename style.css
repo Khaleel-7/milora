@@ -65,7 +65,7 @@ article .line strong{font-size:16px;font-variant-numeric:tabular-nums}
  .cake-preview::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#ffffff45,transparent 70%);transform:translateX(-110%);pointer-events:none}
  .cake-preview:is(:hover,:focus-visible,:active) img{transform:scale(1.035)}
  .cake-preview:is(:hover,:focus-visible,:active)::after{animation:glint 1s ease}
- #details[open] #picture[src$="chocolate-cheesecake.webp"]{animation:reveal .5s ease}
+ #details[open] #picture[src$="chocolate-cheesecake-v2.webp"]{animation:reveal .5s ease}
  @keyframes glint{to{transform:translateX(110%)}}
  @keyframes reveal{from{opacity:.55;transform:scale(.965)}}
 }
@@ -175,7 +175,7 @@ article .cake-preview img{width:100%;height:100%;aspect-ratio:1;object-fit:cover
 .detail-photo #picture{width:100%;height:auto;max-height:72dvh;aspect-ratio:auto;object-fit:contain;object-position:center;transform:none}
 .cart-thumb{float:left;display:block;overflow:hidden;width:54px;aspect-ratio:1;border-radius:8px;margin-right:14px}
 #items .cart-thumb img{float:none;margin:0;width:100%;height:100%;object-fit:cover;object-position:center bottom}
-.hero-photo{background-image:url('images/clean-chocolate-cheesecake.webp')}
+.hero-photo{background-image:url('images/clean-chocolate-cheesecake-v2.webp')}
 @media(max-width:760px){
  .detail-photo #picture{max-height:36dvh}
  article h3{font-weight:700}
