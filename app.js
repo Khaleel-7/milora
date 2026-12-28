@@ -62,7 +62,7 @@ const tr=key=>dictionaries[language][key]||key;
 const nameFor=(product)=>language==='ar'?(product.nameAr||arabicProducts[products.indexOf(product)]?.[0]||product.name):product.name;
 const descriptionFor=(product)=>language==='ar'?(product.textAr||arabicProducts[products.indexOf(product)]?.[1]||product.text):product.text;
 const money = n => n.toFixed(2)+' '+tr('currency');
-const photoPath = id => 'images/ivory-'+id+(id==='chocolate-cheesecake'?'-v2':'')+'.webp';
+const photoPath = id => 'images/burgundy-'+id+(id==='chocolate-cheesecake'?'-v2':'')+'.webp';
 const path = product => photoPath(product.image);
 function renderCollections(){
   el('collection-home').hidden=isCollectionPage;
@@ -73,7 +73,7 @@ function renderCollections(){
   collectionList.forEach(c=>{
     const link=document.createElement('a'); link.className='collection-card';link.href='?collection='+c.id+'#products';
     const cover=document.createElement('div');cover.className='collection-cover';
-    const photo=document.createElement('img');photo.src='images/collection-'+c.id+'.webp';photo.alt='';photo.loading='lazy';
+    const photo=document.createElement('img');photo.src='images/burgundy-collection-'+c.id+'.webp';photo.alt='';photo.loading='lazy';
     const wordmark=document.createElement('div');wordmark.className='collection-wordmark';wordmark.setAttribute('aria-hidden','true');
     wordmark.innerHTML='<svg viewBox="0 0 666 194" focusable="false"><use href="#mark"/></svg>';
     cover.append(photo,wordmark);

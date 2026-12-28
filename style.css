@@ -344,3 +344,96 @@ article{text-align:start}
  .header-order-guide .order-guide-trigger{font-size:13px;min-height:38px;padding:7px 16px}
  #products,#about{scroll-margin-top:122px}
 }
+
+/* LAVARO — burgundy editorial edition. Both modes keep the wine palette. */
+:root {
+ color-scheme:dark;--ink:#fff;--paper:#471525;--wine-deep:#310d1b;--wine-surface:#5a2134;
+ --wine-card:#592033;--wine-header:rgba(54,13,29,.94);--line:rgba(255,255,255,.17);
+ --gold:#fff;--glass:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.045));
+ --glass-border:1px solid rgba(255,255,255,.27);
+ --glass-shadow:0 4px 15px #19020d30,inset 0 1px 0 #ffffff25;
+}
+:root[data-theme=dark]{
+ --ink:#fff;--paper:#2b0a18;--wine-deep:#200711;--wine-surface:#401222;--wine-card:#3c1021;
+ --wine-header:rgba(37,7,18,.96);--line:rgba(255,255,255,.16);--gold:#fff;
+ --glass:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.035));
+ --glass-border:1px solid rgba(255,255,255,.27);--glass-shadow:0 4px 18px #10000650,inset 0 1px 0 #ffffff20
+}
+body,header,footer,#products,#about,.hero{
+ color:var(--ink);background:var(--paper);
+}
+html[data-theme] body,html[data-theme] #products,html[data-theme] #about,html[data-theme] footer,html[data-theme] .hero{color:var(--ink);background:var(--paper)}
+html[data-theme] header,header{
+ background:var(--wine-header);border:1px solid var(--line);box-shadow:0 8px 32px #1d020e55
+}
+html[data-theme] .hero,.hero{border-color:var(--line);background:var(--wine-deep);box-shadow:0 16px 40px #22010d35}
+.hero-photo{background-color:var(--wine-deep);background-image:url('images/burgundy-cheesecake-hero.webp');background-position:center 75%}
+html[data-theme] .hero-photo{background-color:var(--wine-deep)}
+.hero-photo::after,html[data-theme] .hero-photo::after{
+ background:linear-gradient(90deg,var(--wine-deep) 0%,rgba(49,13,27,.87) 9%,rgba(49,13,27,.15) 42%,transparent 73%)
+}
+[dir=rtl] .hero-photo::after,html[data-theme][dir=rtl] .hero-photo::after{
+ background:linear-gradient(270deg,var(--wine-deep) 0%,rgba(49,13,27,.87) 9%,rgba(49,13,27,.15) 42%,transparent 73%)
+}
+#eilora-ink stop:first-child,html[data-theme] #eilora-ink stop:first-child{stop-color:#fff}
+#eilora-ink stop:last-child,html[data-theme] #eilora-ink stop:last-child{stop-color:#fff}
+.suspended path[stroke],html[data-theme] .suspended path[stroke]{stroke:#d4a2ad}
+.suspended circle,html[data-theme] .suspended circle{fill:#fff}
+.arabic::before,.arabic::after,html[data-theme] .arabic::before,html[data-theme] .arabic::after{background:linear-gradient(90deg,transparent,#fff9)}
+.hero h1{color:#fff;letter-spacing:.16em}
+.hero-finest,#about .brand-story,html[data-theme] #about .brand-story,.note,.signature,small,em,h1,h2,h3,p,label,legend{color:#fff}
+.hero-finest{font-family:Georgia,serif;letter-spacing:.05em}
+button,.action,select,nav a,footer a,.hero .action,html[data-theme] .hero .action{
+ color:#fff;background:var(--glass);border:var(--glass-border);box-shadow:var(--glass-shadow)
+}
+button:hover,.action:hover,nav a:hover,footer a:hover,html[data-theme] button:hover,html[data-theme] .action:hover,html[data-theme] nav a:hover,html[data-theme] footer a:hover,.hero .action:hover{
+ color:#fff;background:linear-gradient(145deg,#ffffff30,#ffffff12);border-color:#ffffff85;box-shadow:0 6px 24px #12000840,inset 0 1px 0 #ffffff22
+}
+:focus-visible,html[data-theme] :focus-visible{outline-color:#fff}
+#products{padding-top:58px}
+#grid{gap:26px}
+article{padding:8px 8px 16px;border:1px solid var(--line);border-radius:23px;background:var(--wine-card);box-shadow:0 10px 28px #22020e30;overflow:hidden}
+article h3{color:#fff;font-family:Georgia,serif;font-weight:600;font-size:clamp(18px,2vw,26px);padding-inline:10px;line-height:1.24}
+article .line{padding-inline:10px;gap:10px}
+article .line strong,#total,#sum{color:#fff}
+article .cake-preview,article .cake-preview:hover,html[data-theme] .cake-preview,html[data-theme] .cake-preview:hover{
+ background:var(--wine-deep);border:1px solid #ffffff17;border-radius:16px;box-shadow:none;padding:0
+}
+article .cake-preview img{object-fit:cover;object-position:center;transform:none}
+.heart,html[data-theme] .heart{background:rgba(49,13,27,.82);color:#fff;border:1px solid #ffffff65}
+.heart[aria-pressed=true],#saved[aria-pressed=true],html[data-theme] .heart[aria-pressed=true],html[data-theme] #saved[aria-pressed=true]{color:#fff;background:#88374e;border-color:#fff}
+.collection-card{border-color:var(--line);background:var(--wine-card);box-shadow:0 8px 25px #23020e45;padding:8px;border-radius:24px}
+.collection-card:hover{box-shadow:0 16px 40px #18000b66}
+.collection-cover{background:var(--wine-deep);border-radius:17px}
+.collection-cover::after{content:"";z-index:0;position:absolute;inset:0;background:linear-gradient(180deg,#2b08199e,transparent 42%);pointer-events:none}
+.collection-wordmark{color:#fff}
+.collection-wordmark svg{filter:none}
+.collection-card h3,.collection-name,.collection-count{color:#fff}
+.collection-card img{background:var(--wine-deep)}
+input,textarea,html[data-theme] input,html[data-theme] textarea{
+ background:var(--wine-deep);border:1px solid #ffffff40;color:#fff;accent-color:#b76078
+}
+input::placeholder,textarea::placeholder,html[data-theme] input::placeholder,html[data-theme] textarea::placeholder{color:#fff;opacity:.78}
+select option{background:var(--wine-deep);color:#fff}
+dialog,html[data-theme] dialog{background:var(--wine-surface);border-color:var(--line);color:#fff;box-shadow:0 24px 100px #10000699}
+dialog::backdrop,html[data-theme] dialog::backdrop{background:#1a020dbb}
+#picture,.detail-photo,html[data-theme] #picture,html[data-theme] .detail-photo{background:var(--wine-deep)}
+#photo-count,html[data-theme] #photo-count{background:#310d1bcc;color:#fff}
+.order-guide-media,#order-guide-video,html[data-theme] .order-guide-media,html[data-theme] #order-guide-video{background:var(--wine-deep)}
+#draft .payment-choice:has(input:checked){outline-color:#fff}
+#draft .payment-choice input{accent-color:#b76078}
+@media(max-width:760px){
+ #products{padding-top:36px}
+ .hero-photo{background-position:center 79%}
+ .hero-photo::after,[dir=rtl] .hero-photo::after,html[data-theme] .hero-photo::after,html[data-theme][dir=rtl] .hero-photo::after{
+ background:linear-gradient(180deg,var(--wine-deep),rgba(49,13,27,.9) 10%,rgba(49,13,27,.30) 37%,transparent 65%)
+ }
+ #grid{gap:13px 10px}
+ article{padding:5px 5px 12px;border-radius:16px}
+ article .cake-preview{border-radius:11px}
+ article h3{padding-inline:5px;font-size:clamp(16px,4vw,20px)}
+ article .line{padding-inline:4px;gap:7px}
+ .collection-card{padding:5px;border-radius:17px}
+ .collection-cover{border-radius:12px}
+ .collection-grid{gap:12px}
+}
