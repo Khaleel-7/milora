@@ -437,3 +437,12 @@ dialog::backdrop,html[data-theme] dialog::backdrop{background:#1a020dbb}
  .collection-cover{border-radius:12px}
  .collection-grid{gap:12px}
 }
+
+/* Static LAVARO wordmark from the approved letter design. */
+.static-wordmark{display:block;height:auto;filter:url(#lavaro-white);object-fit:contain;background:transparent;animation:none!important;transform:none!important}
+.hero-wordmark{width:100%;height:auto;margin:0 auto 12px}
+.hero .pendant{padding:0;align-self:center}
+.hero .pendant,.hero .pendant *, .hero h1,.hero h1 *,.hero-finest,.hero-finest *{animation:none!important;transition:none!important;transform:none!important}
+.collection-wordmark .static-wordmark{width:100%;height:auto;filter:url(#lavaro-white);background:transparent;border-radius:0;box-shadow:none;object-fit:contain;aspect-ratio:auto}
+.footer-wordmark{display:inline-block;vertical-align:middle}
+@media(max-width:760px){.hero-wordmark{margin-bottom:8px}.hero .pendant{width:min(92%,350px)}}

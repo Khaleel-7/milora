@@ -75,7 +75,7 @@ function renderCollections(){
     const cover=document.createElement('div');cover.className='collection-cover';
     const photo=document.createElement('img');photo.src='images/burgundy-collection-'+c.id+'.webp';photo.alt='';photo.loading='lazy';
     const wordmark=document.createElement('div');wordmark.className='collection-wordmark';wordmark.setAttribute('aria-hidden','true');
-    wordmark.innerHTML='<svg viewBox="0 0 666 194" focusable="false"><use href="#mark"/></svg>';
+    wordmark.innerHTML='<img class="static-wordmark" src="images/lavaro-wordmark.webp" alt="" width="1072" height="258">';
     cover.append(photo,wordmark);
     const caption=document.createElement('div');caption.className='collection-caption';
     const heading=document.createElement('h3');heading.textContent=c[language];
@@ -355,15 +355,6 @@ el('download').onclick=()=>{
   setTimeout(()=>URL.revokeObjectURL(a.href),5000);
 };
 
-const motionButton = el('motion');
-function setPaused(paused) {
-  document.querySelector('.hero').classList.toggle('paused',paused);
-  motionButton.title=tr(paused?'play':'pause');
-  motionButton.setAttribute('aria-label',motionButton.title);
-  motionButton.textContent=paused?'▶':'Ⅱ';
-}
-setPaused(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-motionButton.onclick=()=>setPaused(!document.querySelector('.hero').classList.contains('paused'));
 
 function applyLanguage(){
   document.documentElement.lang=language;
@@ -385,7 +376,6 @@ function applyLanguage(){
     card.querySelector('.heart').setAttribute('aria-label',tr('favorite')+' '+name);
   });
   toggleMenu(false);
-  setPaused(document.querySelector('.hero').classList.contains('paused'));
   renderCollections();renderCart();filterCards();refreshSend();refreshPayment();refreshPickupLimit();
   if(current!==undefined && el('details').open){
     el('name').textContent=nameFor(products[current]); el('description').textContent=descriptionFor(products[current]); updateDetailPhoto(); updatePrice();
