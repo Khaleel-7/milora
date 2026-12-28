@@ -324,27 +324,51 @@ function formatOrder(isDraft){
     tr('requests')+': '+(el('notes').value.trim()||tr('notSelected')),
     tr('paymentMethod')+': '+tr(paymentKeys[selectedPayment()]?.[1]||'notSelected'),tr('noPaymentYet'),isDraft?tr('draftDisclaimer'):tr('inquiryDisclaimer')].join('\n\n');
 }
+Object.assign(dictionaries.en,{submitRequest:'Submit',submitNote:'Step 1: save your order to LAVARO. Step 2: send it to us on WhatsApp (required).',sending:'Submitting…',submitted:'✓ Your order was received successfully!',orderReference:'Order reference',sendFailed:'We could not save your order. Please try again.',whatsappTitle:'One last step',whatsappRequired:'Your order is saved in our system. Send the prepared message to us on WhatsApp to complete your request.',whatsappSend:'Send to WhatsApp',whatsappInstructions:'In WhatsApp, tap Send. We cannot automatically send the message for you.',whatsappDone:'Back to menu',contactPreview:'Made to order · LAVARO confirms availability and final price.',contactCart:'Review your cart and submit your order.',orderGuideNote:'Arabic guide · 36 seconds'});
+Object.assign(dictionaries.ar,{submitRequest:'إرسال الطلب',submitNote:'الخطوة ١: سجّل طلبك لدى لافارو. الخطوة ٢: أرسل الطلب إلينا عبر واتساب (إلزامي).',sending:'جاري الإرسال…',submitted:'✓ تم استلام طلبك بنجاح!',orderReference:'رقم الطلب',sendFailed:'تعذر حفظ طلبك. يرجى المحاولة مرة أخرى.',whatsappTitle:'خطوة أخيرة',whatsappRequired:'تم حفظ طلبك في نظامنا. لإكمال الطلب، أرسل الرسالة الجاهزة إلينا عبر واتساب.',whatsappSend:'إرسال عبر واتساب',whatsappInstructions:'داخل واتساب اضغط إرسال. لا يتم إرسال الرسالة تلقائيًا.',whatsappDone:'العودة إلى القائمة',contactPreview:'حلويات تُحضّر حسب الطلب · نؤكد التوفر والسعر النهائي.',contactCart:'راجع سلتك وأرسل الطلب.',orderGuideNote:'فيديو شرح بالعربية · ٣٦ ثانية'});
+const orderApi='https://eilora-api-staging.up.railway.app';
+let submitting=false,lastRequest=null,lastOrder=null,waOpened=false;
 function refreshSend(){
-  const ready=contactReady();
-  el('send-order').disabled=!ready||!receipt?.length;
-  el('send-note').textContent=tr(ready?(orderContact.channel==='whatsapp'?'sendWhatsapp':'sendEmail'):'sendPending');
-  if(ready){
-    document.querySelector('[data-i18n="previewOnly"]').textContent=tr('orderRequest');
-    document.querySelector('[data-i18n="previewNote"]').textContent=tr('contactPreview');
-    document.querySelector('[data-i18n="cartNote"]').textContent=tr('contactCart');
-  }
+  el('send-order').disabled=submitting||!receipt?.length;
+  el('send-order').textContent=tr(submitting?'sending':'submitRequest');
+  el('send-note').textContent=tr('submitNote');
+  document.querySelector('[data-i18n="previewOnly"]').textContent=tr('orderRequest');
+  document.querySelector('[data-i18n="previewNote"]').textContent=tr('contactPreview');
+  document.querySelector('[data-i18n="cartNote"]').textContent=tr('contactCart');
   setLocationStatus(locationStatus);
-  if(!el('send-feedback').hidden)el('send-feedback').textContent=tr('sentComposer');
+  if(lastOrder)el('saved-ref').textContent=tr('orderReference')+': '+lastOrder.code;
 }
-el('send-order').onclick=()=>{
-  if(!contactReady()||!validRequest())return;
-  const message=encodeURIComponent(formatOrder(false));
-  const url=orderContact.channel==='whatsapp'?'https://wa.me/'+orderContact.recipient+'?text='+message:'mailto:'+orderContact.recipient+'?subject='+encodeURIComponent(tr('inquiryHeader'))+'&body='+message;
-  const a=document.createElement('a');a.href=url;
-  if(orderContact.channel==='whatsapp'){a.target='_blank';a.rel='noopener noreferrer'}
-  a.click();
-  el('send-feedback').textContent=tr('sentComposer');el('send-feedback').hidden=false;
+function showSaved(result,message){
+  lastOrder=result;waOpened=false;
+  el('saved-ref').textContent=tr('orderReference')+': '+result.code;
+  el('whatsapp-link').href='https://wa.me/'+orderContact.recipient+'?text='+encodeURIComponent('LAVARO · '+result.code+'\n\n'+message);
+  el('whatsapp-done').disabled=true;
+  el('draft').close();
+  el('whatsapp-step').showModal();
+}
+el('whatsapp-link').addEventListener('click',()=>{waOpened=true;el('whatsapp-done').disabled=false});
+el('whatsapp-step').addEventListener('cancel',event=>{if(!waOpened)event.preventDefault()});
+el('whatsapp-done').onclick=()=>{if(waOpened){el('whatsapp-step').close();lastOrder=null;el('whatsapp-link').removeAttribute('href')}};
+el('send-order').onclick=async()=>{
+  if(submitting||!validRequest())return;
+  const items=Object.entries(basket).map(([key,quantity])=>{const [slug,i]=key.split(':');const product=products.find(p=>p.image===slug);return product&&sizes[i]&&Number.isSafeInteger(quantity)&&quantity>=1?{slug,size:sizes[i],quantity,expected_price:product.price+extras[i]}:null;}).filter(Boolean);
+  const payload={customer_name:el('customer-name').value.trim(),phone:el('customer-phone').value.trim(),location:el('customer-location').value.trim(),pickup_date:el('pickup').value,notes:el('notes').value.trim(),payment_method:selectedPayment(),items};
+  const fingerprint=JSON.stringify(payload),messageSnapshot=formatOrder(false);
+  if(lastRequest?.fingerprint!==fingerprint)lastRequest={fingerprint,key:globalThis.crypto?.randomUUID?.()||('req-'+Date.now()+'-'+Math.random().toString(36).slice(2))};
+  payload.request_key=lastRequest.key;
+  submitting=true;el('send-feedback').hidden=true;refreshSend();
+  // Disable closing or editing while awaiting a result, preventing duplicate requests.
+  const controls=[...el('draft').querySelectorAll('button,input,textarea')];const oldDisabled=controls.map(c=>c.disabled);controls.forEach(c=>c.disabled=true);
+  try{
+    const response=await fetch(orderApi+'/api/orders',{credentials:'omit',method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+    const result=await response.json();
+    if(!response.ok)throw Error(typeof result.detail==='string'?result.detail:tr('sendFailed'));
+    if(typeof result.code!=='string'||!Number.isInteger(result.total)||result.payment_collected!==false)throw Error(tr('sendFailed'));
+    lastRequest=null;basket={};renderCart();showSaved(result,messageSnapshot);
+  }catch(error){el('send-feedback').className='order-feedback error';el('send-feedback').textContent=tr('sendFailed')+(error.message&&error.message!==tr('sendFailed')?' · '+error.message:'');el('send-feedback').hidden=false;}
+  finally{controls.forEach((c,i)=>c.disabled=oldDisabled[i]);submitting=false;refreshSend();}
 };
+el('draft').addEventListener('cancel',event=>{if(submitting)event.preventDefault()});
 el('download').onclick=()=>{
   if(!refreshPickupLimit().reportValidity())return;
   const text=formatOrder(true);

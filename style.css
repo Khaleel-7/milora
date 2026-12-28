@@ -446,3 +446,13 @@ dialog::backdrop,html[data-theme] dialog::backdrop{background:#1a020dbb}
 .collection-wordmark .static-wordmark{width:100%;height:auto;filter:url(#lavaro-white);background:transparent;border-radius:0;box-shadow:none;object-fit:contain;aspect-ratio:auto}
 .footer-wordmark{display:inline-block;vertical-align:middle}
 @media(max-width:760px){.hero-wordmark{margin-bottom:8px}.hero .pendant{width:min(92%,350px)}}
+
+/* Required WhatsApp handoff after server-confirmed save. */
+#whatsapp-step{width:min(440px,94vw);max-height:90dvh;padding:0;text-align:center}
+.whatsapp-panel{padding:28px 24px;display:grid;gap:14px;justify-items:stretch}
+.whatsapp-panel h2,.whatsapp-panel p{margin:0;color:white}
+.saved-confirmation{background:#164b34;border:1px solid #81d4a1;border-radius:18px;padding:16px;display:grid;gap:8px;color:white}
+.saved-confirmation strong{color:#d9ffe6;font-size:19px}.saved-confirmation span{font-size:14px;overflow-wrap:anywhere}
+.whatsapp-action{background:#17603e!important;color:#fff!important;border:1px solid #a8e1b7!important;justify-content:center;min-height:48px;font-weight:bold;display:flex;align-items:center;text-decoration:none}
+.whatsapp-instructions{font-size:13px;opacity:.85}.whatsapp-panel button:disabled{opacity:.45;cursor:not-allowed}
+.order-feedback.error{background:#773243;color:#fff;padding:12px;border-radius:12px;border:1px solid #ffc3d0}

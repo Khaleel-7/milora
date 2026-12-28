@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#471525">
 <title>LAVARO | Cakes & Desserts</title>
-<link rel="stylesheet" href="style.css?v=lavaro-static2">
-<script defer src="products.js?v=eilora-white-hero19"></script>
-<script defer src="app.js?v=lavaro-static2"></script>
+<link rel="stylesheet" href="style.css?v=lavaro-checkout3">
+<script defer src="products.js?v=lavaro-checkout3"></script>
+<script defer src="app.js?v=lavaro-checkout3"></script>
 <style>
 .hero .intro h1{margin-bottom:8px}
 .hero .hero-finest{font-size:clamp(14px,1.45vw,18px);font-weight:400;line-height:1.5;letter-spacing:.025em;color:var(--ink);max-width:100%;margin:0 auto 22px;text-align:center}
@@ -106,12 +106,21 @@ html[lang="ar"] .hero-finest [lang="ar"]{display:inline}
 <button id="send-order" type="button" disabled data-i18n="sendOrder">Send this to us</button>
 <p class="order-feedback" id="send-feedback" role="status" hidden></p>
 <button id="download" type="button" data-i18n="download">Save draft (.txt)</button> <button id="edit" data-i18n="edit">Edit cart</button></div></dialog>
+<dialog id="whatsapp-step" aria-labelledby="whatsapp-title">
+<div class="panel whatsapp-panel">
+<h2 id="whatsapp-title" data-i18n="whatsappTitle">One last step</h2>
+<div class="saved-confirmation" role="status"><strong data-i18n="submitted">✓ Your order was received successfully!</strong><span id="saved-ref"></span></div>
+<p data-i18n="whatsappRequired">Your order is saved in our system. Send the prepared message to us on WhatsApp to complete your request.</p>
+<a id="whatsapp-link" class="whatsapp-action action" target="_blank" rel="noopener noreferrer" data-i18n="whatsappSend">Send to WhatsApp</a>
+<p class="whatsapp-instructions" data-i18n="whatsappInstructions">In WhatsApp, tap Send. We cannot automatically send the message for you.</p>
+<button id="whatsapp-done" disabled data-i18n="whatsappDone">Back to menu</button>
+</div></dialog>
 <dialog id="order-guide" aria-labelledby="order-guide-title">
 <div class="order-guide-header"><h2 id="order-guide-title" data-i18n="howToOrder">How to Order</h2><form method="dialog"><button type="submit" aria-label="Close" data-aria="close">×</button></form></div>
-<div class="order-guide-media"><video id="order-guide-video" controls playsinline preload="none" poster="images/order-guide-poster.jpg" width="540" height="960" aria-label="How to Order" data-aria="howToOrder">
-<source src="videos/LAVARO-How-to-Order.mp4" type="video/mp4">
+<div class="order-guide-media"><video id="order-guide-video" controls playsinline preload="none" poster="images/lavaro-burgundy-guide.jpg" width="540" height="960" aria-label="How to Order" data-aria="howToOrder">
+<source src="videos/LAVARO-How-to-Order-Burgundy.mp4" type="video/mp4">
 </video></div>
-<p class="order-guide-note" data-i18n="orderGuideNote">Arabic video · 32 seconds</p>
-<a class="order-guide-fallback" href="videos/LAVARO-How-to-Order.mp4" target="_blank" rel="noopener" hidden data-i18n="openOrderVideo">Open video</a>
+<p class="order-guide-note" data-i18n="orderGuideNote">Arabic guide · 36 seconds</p>
+<a class="order-guide-fallback" href="videos/LAVARO-How-to-Order-Burgundy.mp4" target="_blank" rel="noopener" hidden data-i18n="openOrderVideo">Open video</a>
 </dialog>
 </body></html>
