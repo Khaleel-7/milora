@@ -12,7 +12,7 @@ const products = [
   {"name":"Filled Village Ka'ak","image":"filled-kaak","price":9,"text":"Traditional golden baked ka'ak bites with a rich filling and a lightly seeded crust.","nameAr":"كعك فلاحي محشي","textAr":"قطع كعك فلاحي ذهبية بحشوة غنية وعجينة مزينة بالحبوب."},
   {"name":"Kit Kat-Style Fingers","image":"kitkat-fingers","price":10,"text":"Crispy layered wafer fingers with a smooth chocolate coating.","nameAr":"أصابع الكت كات","textAr":"أصابع ويفر مقرمشة بطبقات متتالية وغطاء شوكولاتة ناعم."},
   {"name":"Toffee Cake","image":"toffee-cake","price":20,"text":"A rich, moist cake topped with a generous glossy toffee sauce.","nameAr":"كيكة التوفي","textAr":"كيكة غنية وطرية مغطاة بطبقة سخية من صوص التوفي اللامع."},
-  {"name":"Chocolate Fondant","image":"chocolate-fondant","price":7,"text":"Individual rich chocolate cakes with a warm soft center, beautifully presented.","nameAr":"تشوكليت فوندان","textAr":"كيكات شوكولاتة فردية غنية بقلب دافئ وطري، بتقديم أنيق."}
+  {"name":"Chocolate Fondant","image":"chocolate-fondant","price":7,"text":"Individual rich chocolate cakes with a warm soft center, beautifully presented.","nameAr":"تشوكليت فوندان","textAr":"كيكات شوكولاتة فردية غنية بقلب دافئ وطري، بتقديم أنيق.","servingNote":"3 mini cakes per clay pot","servingNoteAr":"٣ كيكات داخل الفخارة الواحدة"}
 ];
 const sizes = ['Small','Medium','Large'];
 const extras = [0,5,10];

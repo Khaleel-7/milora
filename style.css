@@ -456,3 +456,7 @@ dialog::backdrop,html[data-theme] dialog::backdrop{background:#1a020dbb}
 .whatsapp-action{background:#17603e!important;color:#fff!important;border:1px solid #a8e1b7!important;justify-content:center;min-height:48px;font-weight:bold;display:flex;align-items:center;text-decoration:none}
 .whatsapp-instructions{font-size:13px;opacity:.85}.whatsapp-panel button:disabled{opacity:.45;cursor:not-allowed}
 .order-feedback.error{background:#773243;color:#fff;padding:12px;border-radius:12px;border:1px solid #ffc3d0}
+
+/* Product-specific serving information. */
+article .serving-note{margin:0 10px 10px;color:#fff;font-size:13px;line-height:1.45;opacity:.86;text-align:start}
+@media(max-width:760px){article .serving-note{margin-inline:5px;font-size:12px}}

@@ -60,7 +60,8 @@ let language='en', theme='light';
 try{language=localStorage.getItem('eilora-lang')==='ar'?'ar':'en';theme=localStorage.getItem('eilora-theme')==='dark'?'dark':'light'}catch{}
 const tr=key=>dictionaries[language][key]||key;
 const nameFor=(product)=>language==='ar'?(product.nameAr||arabicProducts[products.indexOf(product)]?.[0]||product.name):product.name;
-const descriptionFor=(product)=>language==='ar'?(product.textAr||arabicProducts[products.indexOf(product)]?.[1]||product.text):product.text;
+const servingNoteFor=product=>language==='ar'?(product.servingNoteAr||product.servingNote||''):(product.servingNote||'');
+const descriptionFor=product=>{const description=language==='ar'?(product.textAr||arabicProducts[products.indexOf(product)]?.[1]||product.text):product.text;const note=servingNoteFor(product);return note?description+' '+note+'.':description;};
 const money = n => n.toFixed(2)+' '+tr('currency');
 const photoPath = id => 'images/burgundy-'+id+(id==='chocolate-cheesecake'?'-v2':'')+'.webp';
 const path = product => photoPath(product.image);
@@ -126,6 +127,7 @@ products.forEach((product,i)=>{
   card.querySelector('img').src = path(product);
   card.querySelector('img').alt = nameFor(product);
   card.querySelector('h3').textContent = nameFor(product);
+  if(product.servingNote){const note=document.createElement('p');note.className='serving-note';note.textContent=servingNoteFor(product);card.querySelector('h3').after(note);}
   card.querySelector('strong').textContent = money(product.price);
   card.querySelector('button').textContent=tr('view');
   card.querySelector('button').onclick = ()=>showDetails(i);
@@ -393,6 +395,7 @@ function applyLanguage(){
   products.forEach((product,i)=>{
     const card=el('grid').children[i], name=nameFor(product);
     card.querySelector('h3').textContent=name;
+    const servingNote=card.querySelector('.serving-note');if(servingNote)servingNote.textContent=servingNoteFor(product);
     card.querySelector('img').alt=name;
     card.querySelector('.cake-preview').setAttribute('aria-label',tr('view')+' · '+name);
     card.querySelector('.line strong').textContent=money(product.price);
