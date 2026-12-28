@@ -12,8 +12,8 @@ Object.assign(dictionaries.en,{
   sendPending:'Order contact is not configured yet. You can save a draft.',sendWhatsapp:'Opens WhatsApp with your order, name, date, location and notes. Review the message and tap Send in WhatsApp.',
   sendEmail:'Opens your email app with your order, name, date, location and notes. Review the message and send it.',
   sentComposer:'Your message is prepared. Send it in the opened app. Your order is subject to confirmation.',
-  inquiryHeader:'Order request · LAVARO',inquiryDisclaimer:'Please confirm availability, final total and pickup date.',contactReview:'Review and send a request. Availability and prices are confirmed by LAVARO.',
-  contactPreview:'Sample prices in JD. Orders are confirmed by LAVARO.',contactCart:'Sample prices · Your request is subject to confirmation.',
+  inquiryHeader:'Order request · CRÈMORELLI',inquiryDisclaimer:'Please confirm availability, final total and pickup date.',contactReview:'Review and send a request. Availability and prices are confirmed by CRÈMORELLI.',
+  contactPreview:'Sample prices in JD. Orders are confirmed by CRÈMORELLI.',contactCart:'Sample prices · Your request is subject to confirmation.',
   orderRequest:'Order request',missingLocation:'Please enter your location or a Maps link.',missingName:'Please enter your full name.'
 });
 Object.assign(dictionaries.ar,{
@@ -23,8 +23,8 @@ Object.assign(dictionaries.ar,{
   sendPending:'لم يتم تحديد وسيلة استلام الطلبات بعد. يمكنك حفظ المسودة.',sendWhatsapp:'يفتح واتساب برسالة تتضمن طلبك واسمك وتاريخ الاستلام وموقعك وملاحظاتك. راجع الرسالة واضغط إرسال داخل واتساب.',
   sendEmail:'يفتح تطبيق البريد برسالة تتضمن طلبك واسمك وتاريخ الاستلام وموقعك وملاحظاتك. راجع الرسالة وأرسلها.',
   sentComposer:'تم تجهيز الرسالة. أرسلها من التطبيق المفتوح. الطلب بانتظار التأكيد.',
-  inquiryHeader:'طلب جديد · لافارو',inquiryDisclaimer:'يرجى تأكيد التوفر والسعر النهائي وتاريخ الاستلام.',contactReview:'راجع الطلب وأرسله. يتم تأكيد التوفر والأسعار من لافارو.',
-  contactPreview:'أسعار تجريبية بالدينار الأردني. يتم تأكيد الطلبات من لافارو.',contactCart:'أسعار تجريبية · الطلب بانتظار التأكيد.',
+  inquiryHeader:'طلب جديد · كريموريلي',inquiryDisclaimer:'يرجى تأكيد التوفر والسعر النهائي وتاريخ الاستلام.',contactReview:'راجع الطلب وأرسله. يتم تأكيد التوفر والأسعار من كريموريلي.',
+  contactPreview:'أسعار تجريبية بالدينار الأردني. يتم تأكيد الطلبات من كريموريلي.',contactCart:'أسعار تجريبية · الطلب بانتظار التأكيد.',
   orderRequest:'طلب جديد',missingLocation:'أدخل موقعك أو رابط الخرائط.',missingName:'أدخل اسمك الكامل.'
 });
 Object.assign(dictionaries.en,{customerPhone:'Mobile number',phonePlaceholder:'07X XXX XXXX',invalidPhone:'Enter a valid mobile number (8–15 digits).',sendWhatsapp:'Opens WhatsApp with your order, name, mobile number, location, date and notes. Review the message and tap Send in WhatsApp.'});
@@ -33,8 +33,8 @@ Object.assign(dictionaries.en,{howToOrder:'How to Order',orderGuideNote:'Arabic 
 Object.assign(dictionaries.ar,{howToOrder:'طريقة الطلب',orderGuideNote:'فيديو توضيحي · ٣٢ ثانية',openOrderVideo:'افتح الفيديو'});
 Object.assign(dictionaries.en,{
  paymentMethod:'Payment method',paymentVisa:'Visa',paymentCliq:'CliQ',paymentCash:'Cash',
- choosePayment:'Choose how you prefer to pay.',paymentVisaInfo:'Request a secure card payment link after LAVARO confirms your order. Never share card details in WhatsApp or notes.',
- paymentCliqInfo:'LAVARO will share the CliQ transfer details after confirming your order. Do not transfer money yet.',
+ choosePayment:'Choose how you prefer to pay.',paymentVisaInfo:'Request a secure card payment link after CRÈMORELLI confirms your order. Never share card details in WhatsApp or notes.',
+ paymentCliqInfo:'CRÈMORELLI will share the CliQ transfer details after confirming your order. Do not transfer money yet.',
  paymentCashInfo:'Pay in cash when you collect your confirmed order.',
  paymentVisaRequest:'Visa — secure payment link requested',paymentCliqRequest:'CliQ — transfer details requested',paymentCashRequest:'Cash at pickup',
  missingPayment:'Please select your preferred payment method.',noPaymentYet:'No payment has been collected by this website.',
@@ -42,8 +42,8 @@ Object.assign(dictionaries.en,{
 });
 Object.assign(dictionaries.ar,{
  paymentMethod:'طريقة الدفع',paymentVisa:'فيزا',paymentCliq:'كليك',paymentCash:'كاش',
- choosePayment:'اختر طريقة الدفع التي تفضلها.',paymentVisaInfo:'اطلب رابط دفع آمن بعد تأكيد طلبك من لافارو. لا ترسل بيانات بطاقتك عبر واتساب أو الملاحظات.',
- paymentCliqInfo:'ترسل لافارو تفاصيل التحويل عبر كليك بعد تأكيد طلبك. لا تحوّل المبلغ الآن.',
+ choosePayment:'اختر طريقة الدفع التي تفضلها.',paymentVisaInfo:'اطلب رابط دفع آمن بعد تأكيد طلبك من كريموريلي. لا ترسل بيانات بطاقتك عبر واتساب أو الملاحظات.',
+ paymentCliqInfo:'ترسل كريموريلي تفاصيل التحويل عبر كليك بعد تأكيد طلبك. لا تحوّل المبلغ الآن.',
  paymentCashInfo:'ادفع نقدًا عند استلام طلبك المؤكد.',
  paymentVisaRequest:'فيزا — طلب رابط دفع آمن',paymentCliqRequest:'كليك — طلب بيانات التحويل',paymentCashRequest:'كاش عند الاستلام',
  missingPayment:'يرجى اختيار طريقة الدفع.',noPaymentYet:'لم يتم تحصيل أي دفعة عبر الموقع.',
@@ -76,7 +76,7 @@ function renderCollections(){
     const cover=document.createElement('div');cover.className='collection-cover';
     const photo=document.createElement('img');photo.src='images/burgundy-collection-'+c.id+'.webp';photo.alt='';photo.loading='lazy';
     const wordmark=document.createElement('div');wordmark.className='collection-wordmark';wordmark.setAttribute('aria-hidden','true');
-    wordmark.innerHTML='<img class="static-wordmark" src="images/lavaro-wordmark.webp" alt="" width="1072" height="258">';
+    wordmark.innerHTML='<img class="static-wordmark" src="images/cremorelli-wordmark.webp" alt="" width="1175" height="222">';
     cover.append(photo,wordmark);
     const caption=document.createElement('div');caption.className='collection-caption';
     const heading=document.createElement('h3');heading.textContent=c[language];
@@ -91,7 +91,7 @@ function renderCollections(){
     if(c.id===requestedCollection)link.setAttribute('aria-current','page');
     tabs.append(link);
   });
-  if(isCollectionPage)document.title=(activeCollection?activeCollection[language]:tr('desserts'))+' | LAVARO';
+  if(isCollectionPage)document.title=(activeCollection?activeCollection[language]:tr('desserts'))+' | CRÈMORELLI';
 }
 let current, quantity, photoIndex=0;
 let basket = {};
@@ -318,7 +318,7 @@ function validRequest(){
   return name.reportValidity()&&phone.reportValidity()&&location.reportValidity()&&pickup.reportValidity()&&validPayment();
 }
 function formatOrder(isDraft){
-  return [isDraft?'LAVARO | '+tr('draftHeader'):tr('inquiryHeader'),el('summary').textContent,
+  return [isDraft?'CRÈMORELLI | '+tr('draftHeader'):tr('inquiryHeader'),el('summary').textContent,
     tr('customerName')+': '+(el('customer-name').value.trim()||tr('notSelected')),
     tr('customerPhone')+': '+(el('customer-phone').value.trim()||tr('notSelected')),
     tr('customerLocation')+': '+(el('customer-location').value.trim()||tr('notSelected')),
@@ -326,8 +326,8 @@ function formatOrder(isDraft){
     tr('requests')+': '+(el('notes').value.trim()||tr('notSelected')),
     tr('paymentMethod')+': '+tr(paymentKeys[selectedPayment()]?.[1]||'notSelected'),tr('noPaymentYet'),isDraft?tr('draftDisclaimer'):tr('inquiryDisclaimer')].join('\n\n');
 }
-Object.assign(dictionaries.en,{submitRequest:'Submit',submitNote:'Step 1: save your order to LAVARO. Step 2: send it to us on WhatsApp (required).',sending:'Submitting…',submitted:'✓ Your order was received successfully!',orderReference:'Order reference',sendFailed:'We could not save your order. Please try again.',whatsappTitle:'One last step',whatsappRequired:'Your order is saved in our system. Send the prepared message to us on WhatsApp to complete your request.',whatsappSend:'Send to WhatsApp',whatsappInstructions:'In WhatsApp, tap Send. We cannot automatically send the message for you.',whatsappDone:'Back to menu',contactPreview:'Made to order · LAVARO confirms availability and final price.',contactCart:'Review your cart and submit your order.',orderGuideNote:'Arabic guide · 36 seconds'});
-Object.assign(dictionaries.ar,{submitRequest:'إرسال الطلب',submitNote:'الخطوة ١: سجّل طلبك لدى لافارو. الخطوة ٢: أرسل الطلب إلينا عبر واتساب (إلزامي).',sending:'جاري الإرسال…',submitted:'✓ تم استلام طلبك بنجاح!',orderReference:'رقم الطلب',sendFailed:'تعذر حفظ طلبك. يرجى المحاولة مرة أخرى.',whatsappTitle:'خطوة أخيرة',whatsappRequired:'تم حفظ طلبك في نظامنا. لإكمال الطلب، أرسل الرسالة الجاهزة إلينا عبر واتساب.',whatsappSend:'إرسال عبر واتساب',whatsappInstructions:'داخل واتساب اضغط إرسال. لا يتم إرسال الرسالة تلقائيًا.',whatsappDone:'العودة إلى القائمة',contactPreview:'حلويات تُحضّر حسب الطلب · نؤكد التوفر والسعر النهائي.',contactCart:'راجع سلتك وأرسل الطلب.',orderGuideNote:'فيديو شرح بالعربية · ٣٦ ثانية'});
+Object.assign(dictionaries.en,{submitRequest:'Submit',submitNote:'Step 1: save your order to CRÈMORELLI. Step 2: send it to us on WhatsApp (required).',sending:'Submitting…',submitted:'✓ Your order was received successfully!',orderReference:'Order reference',sendFailed:'We could not save your order. Please try again.',whatsappTitle:'One last step',whatsappRequired:'Your order is saved in our system. Send the prepared message to us on WhatsApp to complete your request.',whatsappSend:'Send to WhatsApp',whatsappInstructions:'In WhatsApp, tap Send. We cannot automatically send the message for you.',whatsappDone:'Back to menu',contactPreview:'Made to order · CRÈMORELLI confirms availability and final price.',contactCart:'Review your cart and submit your order.',orderGuideNote:'Arabic guide · 36 seconds'});
+Object.assign(dictionaries.ar,{submitRequest:'إرسال الطلب',submitNote:'الخطوة ١: سجّل طلبك لدى كريموريلي. الخطوة ٢: أرسل الطلب إلينا عبر واتساب (إلزامي).',sending:'جاري الإرسال…',submitted:'✓ تم استلام طلبك بنجاح!',orderReference:'رقم الطلب',sendFailed:'تعذر حفظ طلبك. يرجى المحاولة مرة أخرى.',whatsappTitle:'خطوة أخيرة',whatsappRequired:'تم حفظ طلبك في نظامنا. لإكمال الطلب، أرسل الرسالة الجاهزة إلينا عبر واتساب.',whatsappSend:'إرسال عبر واتساب',whatsappInstructions:'داخل واتساب اضغط إرسال. لا يتم إرسال الرسالة تلقائيًا.',whatsappDone:'العودة إلى القائمة',contactPreview:'حلويات تُحضّر حسب الطلب · نؤكد التوفر والسعر النهائي.',contactCart:'راجع سلتك وأرسل الطلب.',orderGuideNote:'فيديو شرح بالعربية · ٣٦ ثانية'});
 const orderApi='https://eilora-api-staging.up.railway.app';
 let submitting=false,lastRequest=null,lastOrder=null,waOpened=false;
 function refreshSend(){
@@ -343,7 +343,7 @@ function refreshSend(){
 function showSaved(result,message){
   lastOrder=result;waOpened=false;
   el('saved-ref').textContent=tr('orderReference')+': '+result.code;
-  el('whatsapp-link').href='https://wa.me/'+orderContact.recipient+'?text='+encodeURIComponent('LAVARO · '+result.code+'\n\n'+message);
+  el('whatsapp-link').href='https://wa.me/'+orderContact.recipient+'?text='+encodeURIComponent('CRÈMORELLI · '+result.code+'\n\n'+message);
   el('whatsapp-done').disabled=true;
   el('draft').close();
   el('whatsapp-step').showModal();
@@ -376,7 +376,7 @@ el('download').onclick=()=>{
   const text=formatOrder(true);
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));
-  a.download='LAVARO-draft.txt';
+  a.download='CRÈMORELLI-draft.txt';
   a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),5000);
 };
@@ -385,7 +385,7 @@ el('download').onclick=()=>{
 function applyLanguage(){
   document.documentElement.lang=language;
   document.documentElement.dir=language==='ar'?'rtl':'ltr';
-  document.title=language==='ar'?'LAVARO | كيك وحلويات':'LAVARO | Cakes & Desserts';
+  document.title=language==='ar'?'CRÈMORELLI | كيك وحلويات':'CRÈMORELLI | Cakes & Desserts';
   document.querySelectorAll('[data-i18n]').forEach(node=>node.textContent=tr(node.dataset.i18n));
   document.querySelectorAll('[data-placeholder]').forEach(node=>node.placeholder=tr(node.dataset.placeholder));
   document.querySelectorAll('[data-aria]').forEach(node=>node.setAttribute('aria-label',tr(node.dataset.aria)));

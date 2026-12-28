@@ -134,7 +134,7 @@ body:has(dialog[open]){overflow:hidden}
 }
 @media(max-width:350px){#grid{gap:18px 8px}#nav a{padding:7px 8px}.brand-mark{width:106px}}
 
-/* LAVARO editorial welcome: the original wordmark and an existing dessert photograph. */
+/* CRÈMORELLI editorial welcome: the original wordmark and an existing dessert photograph. */
 header{margin:12px auto 0;width:min(94%,1320px);top:10px;border:1px solid #e7e7e7;border-radius:22px;box-shadow:0 6px 26px #0000000a;padding:12px 3%;background:rgba(255,255,255,.82)}
 .hero{display:flex;position:relative;isolation:isolate;align-items:center;justify-content:flex-start;min-height:clamp(540px,76vh,780px);margin:14px auto 0;width:min(94%,1320px);padding:30px 5%;border:1px solid #ececec;border-radius:28px;background:#fff;overflow:hidden}
 .hero-photo{position:absolute;z-index:-1;inset:0 0 0 44%;background:#fff url('images/chocolate-cheesecake.webp') center 78%/cover no-repeat}
@@ -284,7 +284,7 @@ article{text-align:start}
 @media(max-width:720px){.collection-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:24px auto}.collection-card{border-radius:17px}.collection-caption{padding:14px 10px;gap:5px}.collection-caption h3{font-size:clamp(15px,4vw,19px)}.collection-arrow{width:29px;height:29px;font-size:15px}.collection-count{font-size:11px}.collection-tabs .action{font-size:12px;min-height:38px;padding:7px 12px}.collection-tabs{gap:6px}.collection-back{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.collection-card,.collection-card img{transition:none}}
 
-/* Dedicated editorial covers with the original LAVARO wordmark. */
+/* Dedicated editorial covers with the original CRÈMORELLI wordmark. */
 .collection-cover{position:relative;isolation:isolate;aspect-ratio:1;overflow:hidden;background:#f5ede1}
 .collection-cover img{width:100%;height:100%;aspect-ratio:1;object-fit:cover;display:block}
 .collection-wordmark{position:absolute;z-index:1;top:7%;left:50%;transform:translateX(-50%);width:57%;display:flex;flex-direction:column;align-items:center;color:#261b15;pointer-events:none;direction:ltr}
@@ -345,7 +345,7 @@ article{text-align:start}
  #products,#about{scroll-margin-top:122px}
 }
 
-/* LAVARO — burgundy editorial edition. Both modes keep the wine palette. */
+/* CRÈMORELLI — burgundy editorial edition. Both modes keep the wine palette. */
 :root {
  color-scheme:dark;--ink:#fff;--paper:#471525;--wine-deep:#310d1b;--wine-surface:#5a2134;
  --wine-card:#592033;--wine-header:rgba(54,13,29,.94);--line:rgba(255,255,255,.17);
@@ -438,12 +438,12 @@ dialog::backdrop,html[data-theme] dialog::backdrop{background:#1a020dbb}
  .collection-grid{gap:12px}
 }
 
-/* Static LAVARO wordmark from the approved letter design. */
-.static-wordmark{display:block;height:auto;filter:url(#lavaro-white);object-fit:contain;background:transparent;animation:none!important;transform:none!important}
+/* Static CRÈMORELLI wordmark from the approved letter design. */
+.static-wordmark{display:block;height:auto;filter:url(#cremorelli-white);object-fit:contain;background:transparent;animation:none!important;transform:none!important}
 .hero-wordmark{width:100%;height:auto;margin:0 auto 12px}
 .hero .pendant{padding:0;align-self:center}
 .hero .pendant,.hero .pendant *, .hero h1,.hero h1 *,.hero-finest,.hero-finest *{animation:none!important;transition:none!important;transform:none!important}
-.collection-wordmark .static-wordmark{width:100%;height:auto;filter:url(#lavaro-white);background:transparent;border-radius:0;box-shadow:none;object-fit:contain;aspect-ratio:auto}
+.collection-wordmark .static-wordmark{width:100%;height:auto;filter:url(#cremorelli-white);background:transparent;border-radius:0;box-shadow:none;object-fit:contain;aspect-ratio:auto}
 .footer-wordmark{display:inline-block;vertical-align:middle}
 @media(max-width:760px){.hero-wordmark{margin-bottom:8px}.hero .pendant{width:min(92%,350px)}}
 
@@ -460,3 +460,6 @@ dialog::backdrop,html[data-theme] dialog::backdrop{background:#1a020dbb}
 /* Product-specific serving information. */
 article .serving-note{margin:0 10px 10px;color:#fff;font-size:13px;line-height:1.45;opacity:.86;text-align:start}
 @media(max-width:760px){article .serving-note{margin-inline:5px;font-size:12px}}
+
+.hero .pendant{width:min(95%,570px)}
+@media(max-width:760px){.hero .pendant{width:min(95%,360px)}}
