@@ -1,11 +1,11 @@
 // Add new items at the end. Keep existing image names stable.
 // Standard-size catalog, in JOD.
 const products = [
-  {name:'Chocolate Cake', image:'chocolate-cake', price:18, text:'Rich ring-shaped chocolate cake with glossy chocolate ganache and finely grated chocolate.', nameAr:'كيكة الشوكولاتة', textAr:'كيكة شوكولاتة دائرية غنية بغاناش الشوكولاتة اللامع وبرش الشوكولاتة.'},
+  {name:'Chocolate Cake', image:'chocolate-cake', price:20, text:'Rich ring-shaped chocolate cake with glossy chocolate ganache and finely grated chocolate.', nameAr:'كيكة الشوكولاتة', textAr:'كيكة شوكولاتة دائرية غنية بغاناش الشوكولاتة اللامع وبرش الشوكولاتة.'},
   {name:'Biscuit Caramel Flan', image:'biscuit-caramel-flan', price:16, text:'A silky biscuit flan topped with a glossy layer of caramel.'},
-  {name:'Lemon Poppy Seed Cake', image:'lemon-poppy-seed-cake', price:15, text:'Lemon and poppy seed cake finished with frosting and lemon slices.'},
-  {name:'Chocolate Cheesecake', image:'chocolate-cheesecake', price:20, text:'Rich chocolate cheesecake with a dark cookie crumb base, glossy ganache drips, cocoa frosting and chocolate shavings.', nameAr:'تشيز كيك الشوكولاتة', textAr:'تشيز كيك شوكولاتة غني بقاعدة بسكويت داكنة، وغاناش شوكولاتة لامع، وكريمة كاكاو وبرش شوكولاتة.'},
-  {name:'Lazy Cake', image:'lazy-cake', price:15, text:'Chocolate biscuit cake with a smooth chocolate coating and a sprinkle of golden biscuit crumbs.'},
+  {name:'Lemon Poppy Seed Cake', image:'lemon-poppy-seed-cake', price:18, text:'Lemon and poppy seed cake finished with frosting and lemon slices.'},
+  {name:'Chocolate Cheesecake', image:'chocolate-cheesecake', price:22, text:'Rich chocolate cheesecake with a dark cookie crumb base, glossy ganache drips, cocoa frosting and chocolate shavings.', nameAr:'تشيز كيك الشوكولاتة', textAr:'تشيز كيك شوكولاتة غني بقاعدة بسكويت داكنة، وغاناش شوكولاتة لامع، وكريمة كاكاو وبرش شوكولاتة.'},
+  {name:'Lazy Cake', image:'lazy-cake', price:13, text:'Chocolate biscuit cake with a smooth chocolate coating and a sprinkle of golden biscuit crumbs.'},
   {"name":"Olive Oil & Anise Ka'ak","image":"kaak-rings","price":10,"text":"Golden traditional ka'ak rings flavored with olive oil and anise, with a crisp baked finish.","nameAr":"كعك فلاحي بزيت الزيتون واليانسون","textAr":"حلقات كعك فلاحي ذهبية بزيت الزيتون واليانسون، بقوام مقرمش."},
   {"name":"Banoffee Balls","image":"banoffee-balls","gallery":["banoffee-balls-detail"],"price":16,"text":"Banana, toffee and digestive biscuit bites coated in chocolate, finished with delicate drizzles.","nameAr":"كرات البانوفي","textAr":"كرات الموز والتوفي وبسكويت الدايجستف المغطاة بالشوكولاتة والمزينة بخطوط رقيقة."},
   {"name":"Assorted Cupcakes","image":"cupcakes","price":15,"text":"An assortment of decorated vanilla and chocolate cupcakes with colorful frosting and playful toppings.","nameAr":"كب كيك مشكّل","textAr":"تشكيلة كب كيك بالفانيلا والشوكولاتة مزينة بالكريمة الملونة وإضافات مرحة."},
