@@ -58,6 +58,8 @@ const isCollectionPage=Boolean(activeCollection)||requestedCollection==='all';
 const arabicProducts=[["كيكة الشوكولاتة","كيكة بطبقة من كريمة الشوكولاتة وحبيبات ملونة وزينة احتفالية صغيرة."],["فلان البسكويت بالكراميل","فلان بسكويت بقوام ناعم، تعلوه طبقة لامعة من الكراميل."],["كيكة الليمون وبذور الخشخاش","كيكة الليمون وبذور الخشخاش مغطاة بالكريمة وشرائح الليمون."],["تشيز كيك الشوكولاتة","تشيز كيك شوكولاتة غني بقاعدة من البسكويت الداكن وطبقة شوكولاتة لامعة."],["ليزي كيك","كيكة بسكويت بالشوكولاتة مع طبقة شوكولاتة ناعمة وفتات بسكويت ذهبي."]];
 let language='en', theme='light';
 try{language=localStorage.getItem('eilora-lang')==='ar'?'ar':'en';theme=localStorage.getItem('eilora-theme')==='dark'?'dark':'light'}catch{}
+Object.assign(dictionaries.en,{standard:"Standard",selectSize:"Size"});
+Object.assign(dictionaries.ar,{standard:"ستاندرد",selectSize:"الحجم"});
 const tr=key=>dictionaries[language][key]||key;
 const nameFor=(product)=>language==='ar'?(product.nameAr||arabicProducts[products.indexOf(product)]?.[0]||product.name):product.name;
 const servingNoteFor=product=>language==='ar'?(product.servingNoteAr||product.servingNote||''):(product.servingNote||'');
@@ -95,7 +97,7 @@ function renderCollections(){
 }
 let current, quantity, photoIndex=0;
 let basket = {};
-try { basket = JSON.parse(localStorage.getItem('milora-v2')) || {}; } catch {}
+try { basket = JSON.parse(localStorage.getItem('cremorelli-standard-cart-v1')) || {}; } catch {}
 const favorites=new Set();
 try {for(const id of JSON.parse(localStorage.getItem('milora-likes')||'[]')) favorites.add(id)}catch{}
 let savedOnly=false;
@@ -213,7 +215,7 @@ function renderCart(){
     count+=n;
     sum+=subtotal;
     const row=document.createElement('section');
-    row.textContent=nameFor(products[i])+' · '+tr(['small','medium','large'][Number(s)])+' · '+money(subtotal);
+    row.textContent=nameFor(products[i])+' · '+tr('standard')+' · '+money(subtotal);
     receipt.push(n+' × '+row.textContent);
     const thumb=document.createElement('img');
     thumb.src=path(products[i]);
@@ -246,7 +248,7 @@ function renderCart(){
   el('bag').textContent=tr('cart')+' ('+count+')';
   el('review').hidden=!count;
   el('sum').textContent=tr('total')+': '+money(sum);
-  try {localStorage.setItem('milora-v2',JSON.stringify(basket))} catch {}
+  try {localStorage.setItem('cremorelli-standard-cart-v1',JSON.stringify(basket))} catch {}
 }
 el('bag').onclick=()=>el('cart').showModal();
 el('back').onclick=()=>el('cart').close();
@@ -446,3 +448,4 @@ guide.addEventListener('click',event=>{
 const showVideoFallback=()=>{guide.querySelector('.order-guide-fallback').hidden=false};
 guideVideo.addEventListener('error',showVideoFallback);
 guideVideo.querySelector('source').addEventListener('error',showVideoFallback);
+

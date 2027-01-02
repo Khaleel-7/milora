@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#471525">
 <title>CRÈMORELLI | Cakes & Desserts</title>
-<link rel="stylesheet" href="style.css?v=cremorelli-brand1">
-<script defer src="products.js?v=cremorelli-brand1"></script>
-<script defer src="app.js?v=cremorelli-brand1"></script>
+<link rel="stylesheet" href="style.css?v=cremorelli-standard1">
+<script defer src="products.js?v=cremorelli-standard1"></script>
+<script defer src="app.js?v=cremorelli-standard1"></script>
 <style>
 .hero .intro h1{margin-bottom:8px}
 .hero .hero-finest{font-size:clamp(14px,1.45vw,18px);font-weight:400;line-height:1.5;letter-spacing:.025em;color:var(--ink);max-width:100%;margin:0 auto 22px;text-align:center}
@@ -65,7 +65,7 @@ html[lang="ar"] .hero-finest [lang="ar"]{display:inline}
 <div class="split"><div class="detail-photo"><img id="picture" alt=""><button id="photo-next" type="button" hidden aria-label="Next photo">›</button><span id="photo-count" hidden aria-live="polite"></span></div>
 <div class="panel"><h2 id="name"></h2><p id="description"></p>
 <label for="size" data-i18n="selectSize">Select size</label>
-<select id="size"><option data-i18n="small">Small</option><option data-i18n="mediumPrice">Medium (+5 JD)</option><option data-i18n="largePrice">Large (+10 JD)</option></select>
+<select id="size" aria-label="Size"><option data-i18n="standard">Standard</option></select>
 <label data-i18n="quantity">Quantity</label>
 <div class="line"><button id="minus" aria-label="Decrease quantity" data-aria="decrease">−</button><span id="qty">1</span><button id="plus" aria-label="Increase quantity" data-aria="increase">+</button></div>
 <p><span data-i18n="total">Total</span> &nbsp; <strong id="total" aria-live="polite"></strong></p>
@@ -124,3 +124,4 @@ html[lang="ar"] .hero-finest [lang="ar"]{display:inline}
 <a class="order-guide-fallback" href="videos/CREMORELLI-How-to-Order-Burgundy.mp4" target="_blank" rel="noopener" hidden data-i18n="openOrderVideo">Open video</a>
 </dialog>
 </body></html>
+
